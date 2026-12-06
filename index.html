@@ -92,6 +92,7 @@ footer{background:var(--nv);color:#c7d2fe;margin-top:30px;font-size:13.5px}.ft{d
 </div>
 
 <aside>
+<div class="card"><div class="eyebrow">Mô hình AI</div><div class="tabs" style="margin-top:10px"><button class="tab" id="tr-fast" style="flex:1" onclick="setTier('fast')">8B · Nhanh</button><button class="tab" id="tr-smart" style="flex:1" onclick="setTier('smart')">70B · Thông minh</button></div><p class="mu" id="trh" style="margin:8px 0 0"></p></div>
 <div class="card"><div class="eyebrow">Tham số sinh văn bản</div>
 <div style="margin-top:12px"><div class="row"><b style="font-size:14px">Nhiệt độ (temperature)</b><b id="tv" style="color:var(--p);font-size:18px">0.5</b></div>
 <input type="range" id="temp" min="0" max="1" step="0.1" value="0.5" oninput="onTemp()"><div class="row mu"><span>0 · Chính xác</span><span>1 · Sáng tạo</span></div>
@@ -296,6 +297,9 @@ const T=()=>parseFloat($('temp').value),M=()=>Math.min(2048,Math.max(64,parseInt
 function onTemp(){const t=T();$('tv').textContent=t.toFixed(1);$('th').textContent=t<=.2?'Rất ổn định: gần như luôn chọn từ có xác suất cao nhất, chạy lại cho kết quả giống nhau.':t<.7?'Cân bằng giữa chính xác và tự nhiên – phù hợp đa số bài học.':'Sáng tạo, đa dạng: mỗi lần chạy khác nhau, dễ lệch trọng tâm hơn.';window.hookT&&window.hookT()}
 function setT(v){$('temp').value=v;onTemp()}
 function setM(v){v=Math.min(2048,Math.max(64,parseInt(v)||800));$('mx').value=v;if(document.activeElement!==$('mxn'))$('mxn').value=v}
+/* ===== Chọn mô hình 8B / 70B ===== */
+let tier=(()=>{try{return localStorage.getItem('ai_tier')==='smart'?'smart':'fast'}catch(e){return'fast'}})();
+function setTier(t){tier=t;try{localStorage.setItem('ai_tier',t)}catch(e){}$('tr-fast').classList.toggle('on',t==='fast');$('tr-smart').classList.toggle('on',t==='smart');$('trh').textContent=t==='smart'?'70B: suy luận tốt, làm theo bảng và số mục chính xác hơn; chậm hơn và tốn nhiều nơ-ron hơn.':'8B: phản hồi nhanh, tiết kiệm nơ-ron, phù hợp cả lớp cùng chạy; câu trả lời đơn giản hơn.'}
 /* ===== Markdown ===== */
 function md(src){const esc=s=>s.replace(/&/g,'&amp;').replace(/</g,'&lt;').replace(/>/g,'&gt;'),inl=s=>esc(s).replace(/`([^`]+)`/g,'<code>$1</code>').replace(/\*\*([^*]+)\*\*/g,'<strong>$1</strong>').replace(/(^|[^*\w])\*([^*\n]+)\*/g,'$1<em>$2</em>');
  const L=src.replace(/\r/g,'').split('\n'),row=r=>r.trim().replace(/^\||\|$/g,'').split('|').map(c=>c.trim());let o='',i=0,m;
@@ -325,11 +329,11 @@ async function runAI(){const p=$('prompt').value.trim(),g=$('guard');if(!p){g.st
  const t=T(),m=M(),b=$('run');b.disabled=true;b.textContent='Đang xử lý...';$('out').innerHTML='<p class="mu">Đang gửi yêu cầu tới hệ thống AI...</p>';
  const t0=performance.now(),u=wk();let txt,model='Mô phỏng bài học',real=false,cut=false;
  const sys=`Bạn là trợ lý dạy và học môn Tin học THPT (Khối ${cur.g||'chuyên đề'}, Tiết ${cur.n}: ${cur.t}). Luôn trả lời bằng tiếng Việt, định dạng Markdown. QUY TẮC: (1) Nếu yêu cầu có bảng, bắt buộc dùng bảng Markdown đúng cú pháp (dòng tiêu đề, dòng |---|---|, các hàng) và đúng số cột, số hàng được yêu cầu. (2) Nếu yêu cầu gạch đầu dòng dùng "- ", nếu yêu cầu đánh số dùng "1." đúng số lượng mục. (3) Tuân thủ chính xác giới hạn độ dài/số từ/số câu nếu có. (4) Trả lời trọn vẹn trong tối đa ${m} token (khoảng ${Math.round(m*.45)} từ), nếu giới hạn nhỏ hãy viết súc tích để không bị cắt giữa chừng. (5) Nhấn mạnh kiểm chứng thông tin và trách nhiệm của con người khi phù hợp.`;
- if(u){try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'chat',modelTier:'fast',prompt:p,systemPrompt:sys,temperature:t,max_tokens:m})});const d=await r.json();
+ if(u){try{const r=await fetch(u,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify({task:'chat',modelTier:tier,prompt:p,systemPrompt:sys,temperature:t,max_tokens:m})});const d=await r.json();
   if(r.ok&&d.success){txt=d.data?.text||'(Không có nội dung trả về)';model=d.model||'Cloudflare Workers AI';real=true}else throw Error(d.error||'Lỗi từ Worker')}catch(e){const o=offline(p,t,m);txt=o.t+'\n\n*Ghi chú: không gọi được Worker ('+e.message+') nên đang hiển thị phản hồi mô phỏng.*';cut=o.cut;model='Mô phỏng (dự phòng)'}}
  else{const o=offline(p,t,m);txt=o.t;cut=o.cut}
  const ms=Math.max(15,Math.round(performance.now()-t0)),ot=est(txt);if(real&&ot>=m*.92)cut=true;rec(est(p),Math.min(m,ot),real);lastOut=txt;
- $('out').innerHTML=md(txt);$('meta').innerHTML=[model,ms+' ms','Nhiệt độ '+t.toFixed(1),'Max tokens '+m,'≈ '+ot+' token đầu ra'].map(x=>`<span class="chip">${x}</span>`).join('');
+ $('out').innerHTML=md(txt);$('meta').innerHTML=[model,...(real?[tier==='smart'?'Tầng 70B':'Tầng 8B']:[]),ms+' ms','Nhiệt độ '+t.toFixed(1),'Max tokens '+m,'≈ '+ot+' token đầu ra'].map(x=>`<span class="chip">${x}</span>`).join('');
  $('prog').style.display='block';$('prog').firstChild.style.width=Math.min(100,ot/m*100)+'%';const tr=$('trunc');tr.style.display=cut?'block':'none';tr.textContent='Câu trả lời đã chạm giới hạn Max tokens ('+m+') nên có thể bị cắt ngắn. Hãy tăng Max tokens ở thanh bên phải rồi chạy lại.';
  b.disabled=false;b.textContent='▶ Chạy minh họa AI'}
 function offline(p,t,m){const tb=/bảng/i.test(p),cols=Math.min(4,+((p.match(/(\d)\s*cột/)||[])[1])||3),rows=Math.min(6,+((p.match(/(\d)\s*(tiêu chí|hàng|dòng)/)||[])[1])||4),H=['Tiêu chí','Nội dung chính','Vai trò của con người','Ví dụ'].slice(0,cols);
@@ -415,7 +419,7 @@ VIS.risk_law=e=>{let L=3,I=3;e.innerHTML=`<div class="g2"><div><div class="row">
  const clr=s=>s>=15?'#f87171':s>=8?'#fbbf24':'#6ee7b7',f=()=>{let h='';for(let i=5;i>=1;i--)for(let l=1;l<=5;l++)h+=`<div style="aspect-ratio:1;border-radius:8px;background:${clr(i*l)};display:grid;place-items:center;font-weight:700;border:${i===I&&l===L?'4px solid #0f172a':'0'}">${i*l}</div>`;$('rm').innerHTML=h;const s=L*I;$('rv').innerHTML=`<b>Điểm rủi ro = ${L} × ${I} = ${s}</b> · Mức <b>${s>=15?'CAO':s>=8?'TRUNG BÌNH':'THẤP'}</b><br>${s>=15?'Cần ngăn chặn: bổ sung kiểm soát của con người, không triển khai khi chưa xử lý.':s>=8?'Cần giảm thiểu: có quy trình kiểm chứng và giám sát.':'Chấp nhận có theo dõi định kỳ.'}<br><span class="mu">Trục dọc: hậu quả · Trục ngang: khả năng xảy ra.</span>`};
  $('rL').oninput=function(){L=+this.value;$('rl').textContent=L;f()};$('rI').oninput=function(){I=+this.value;$('ri').textContent=I;f()};f()};
 /* ===== Khởi động ===== */
-badge();stats();onTemp();pick(LESSONS[0]);
+badge();stats();onTemp();setTier(tier);pick(LESSONS[0]);
 </script>
 </body>
 </html>
