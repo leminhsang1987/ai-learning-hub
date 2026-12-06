@@ -1,162 +1,1191 @@
 <!DOCTYPE html>
 <html lang="vi">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Trung tâm giảng dạy AI THPT</title>
-<meta name="description" content="Trung tâm truy cập học liệu dạy Trí tuệ nhân tạo THPT (lớp 10, 11, 12) theo khung yêu cầu cần đạt của Bộ GD&ĐT.">
-<style>
-:root{--bg:#f4f6f9;--sf:#fff;--ink:#14202e;--mute:#556274;--line:#d8dfe7;--c10:#0b7a84;--c11:#5646c8;--c12:#b3322b;--acc:var(--c10);--r:6px;color-scheme:light}
-@media(prefers-color-scheme:dark){:root{--bg:#0f1720;--sf:#17212c;--ink:#e8eef5;--mute:#9aa8b8;--line:#2a3745;--c10:#4cc3cd;--c11:#a094ff;--c12:#ff8d84;color-scheme:dark}}
-body[data-g="11"]{--acc:var(--c11)}body[data-g="12"]{--acc:var(--c12)}
-*{box-sizing:border-box}
-html{scroll-padding-top:150px}
-body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 "Be Vietnam Pro","Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
-a{color:inherit}
-:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
-header{position:sticky;top:0;z-index:5;background:var(--sf);border-bottom:1px solid var(--line)}
-.wrap{max-width:960px;margin:0 auto;padding:0 16px}
-.top{display:flex;flex-wrap:wrap;gap:10px 16px;align-items:center;padding:12px 0 8px}
-.top h1{font-size:1.15rem;line-height:1.25;margin:0;flex:1 1 260px;letter-spacing:-.01em}
-.top h1 small{display:block;font-weight:400;color:var(--mute);font-size:.82rem}
-.top input[type=search]{flex:1 1 220px;max-width:340px;padding:8px 12px;border:1px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);font:inherit}
-.tools a{font-size:.85rem;margin-left:12px;color:var(--mute)}
-.tabs{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;padding-bottom:12px}
-.tabs button{font:inherit;text-align:left;padding:8px 12px;border:2px solid var(--line);border-radius:var(--r);background:var(--bg);color:var(--ink);cursor:pointer}
-.tabs button b{display:block;font-size:1.05rem}
-.tabs button span{font-size:.8rem;color:var(--mute)}
-.tabs button[aria-pressed=true]{border-color:var(--t);background:var(--sf);box-shadow:inset 0 -4px 0 var(--t)}
-main{padding:20px 16px 48px}
-h2.cd{font-size:1rem;margin:28px 0 10px;padding-left:10px;border-left:5px solid var(--acc)}
-.row{display:grid;grid-template-columns:28px 1fr;gap:8px;align-items:start;margin-bottom:8px}
-.done{width:20px;height:20px;margin:15px 0 0;accent-color:var(--acc)}
-details{background:var(--sf);border:1px solid var(--line);border-radius:var(--r)}
-details[open]{border-color:var(--acc)}
-summary{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:baseline;padding:12px 14px;cursor:pointer;list-style:none}
-summary::-webkit-details-marker{display:none}
-.no{font-weight:700;color:var(--acc);min-width:2.2em}
-.tt{font-weight:600;flex:1 1 280px}
-.codes{display:flex;flex-wrap:wrap;gap:4px}
-.codes b{font-size:.75rem;font-weight:600;padding:1px 7px;border-radius:99px;border:1px solid var(--line);color:var(--mute)}
-.body{padding:2px 14px 14px;max-width:78ch}
-.body h3{font-size:.9rem;margin:14px 0 4px;color:var(--acc)}
-.body p,.body ul{margin:0}.body ul{padding-left:1.2em}.body li{margin:2px 0}
-.act{display:flex;flex-wrap:wrap;gap:8px;margin-top:16px}
-.act a,.act span,.act button{font:inherit;font-size:.9rem;padding:7px 12px;border-radius:var(--r);border:1px solid var(--line);text-decoration:none;background:var(--bg);cursor:pointer;color:var(--ink)}
-.act .pri{background:var(--acc);border-color:var(--acc);color:#fff;font-weight:600}
-body[data-g="12"] .act .pri,body[data-g="10"] .act .pri,body[data-g="11"] .act .pri{color:#fff}
-@media(prefers-color-scheme:dark){.act .pri{color:#0f1720!important}}
-.act .off{color:var(--mute);border-style:dashed;cursor:default}
-.empty{padding:32px 0;color:var(--mute)}
-footer{border-top:1px solid var(--line);padding:16px 0 32px;color:var(--mute);font-size:.85rem}
-#pv{position:fixed;inset:0;z-index:20;background:#101820;color:#f2f6fa;display:flex;flex-direction:column;padding:env(safe-area-inset-top) 0 env(safe-area-inset-bottom)}
-#pv[hidden]{display:none}
-#pv .bar{display:flex;justify-content:space-between;gap:12px;padding:12px 20px;font-size:.9rem;color:#9fb0c2}
-#pv button{font:inherit;color:#f2f6fa;background:#243342;border:1px solid #3a4c5f;border-radius:var(--r);padding:8px 16px;cursor:pointer}
-#pv .sl{flex:1;overflow:auto;padding:2vh 6vw;display:flex;flex-direction:column;justify-content:center;max-width:1100px;width:100%;margin:0 auto}
-#pv h1{font-size:clamp(1.8rem,5vw,3.4rem);line-height:1.2;margin:.2em 0}
-#pv h2{font-size:clamp(1.3rem,3vw,2rem);color:#7fd6de;margin:0 0 .6em}
-#pv p,#pv li{font-size:clamp(1.1rem,2.6vw,1.8rem);line-height:1.5}
-#pv li{margin:.35em 0}#pv ul{padding-left:1.1em;margin:0}
-#pv .codes b{font-size:1rem;color:#c8d4e0;border-color:#4a5d70}
-#pv .nav{display:flex;justify-content:space-between;align-items:center;padding:12px 20px}
-#pv a{color:#7fd6de}
-@media(prefers-reduced-motion:no-preference){details[open] .body{animation:o .18s ease-out}@keyframes o{from{opacity:.4}to{opacity:1}}}
-</style>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Glass-Box Studio Pro – Phòng Thí Nghiệm AI 36 Tiết THPT</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <style>
+    body { font-size: 16.5px; font-family: system-ui, -apple-system, sans-serif; }
+    .tab-on { background: #4338ca; color: #fff; box-shadow: 0 2px 6px rgba(67,56,202,0.3); }
+    .card { background: #fff; border: 1px solid #e2e8f0; border-radius: 16px; padding: 16px; box-shadow: 0 1px 3px rgba(0,0,0,0.04); }
+    .btn { padding: 7px 13px; border-radius: 10px; font-weight: 600; border: 1px solid #cbd5e1; background: #fff; transition: all 0.15s; cursor: pointer; }
+    .btn:hover { background: #eef2ff; border-color: #818cf8; }
+    .pri { background: #4338ca; color: #fff; border-color: #4338ca; }
+    .pri:hover { background: #3730a3; }
+    input, select, textarea { border: 1px solid #cbd5e1; border-radius: 9px; padding: 7px 10px; width: 100%; }
+    input:focus, select:focus, textarea:focus { outline: none; border-color: #4f46e5; box-shadow: 0 0 0 3px rgba(79,70,229,0.12); }
+    .explain-box { background: linear-gradient(to right, #eff6ff, #f5f3ff); border-left: 4px solid #4f46e5; border-radius: 10px; padding: 12px 14px; font-size: 14.5px; line-height: 1.55; }
+    .badge { display: inline-flex; align-items: center; padding: 3px 10px; border-radius: 999px; font-size: 13px; font-weight: 600; }
+    .projector-mode { font-size: 19px; }
+    .projector-mode .explain-box { font-size: 16.5px; }
+  </style>
 </head>
-<body data-g="10">
-<header><div class="wrap">
- <div class="top">
-  <h1 id="ttl">Trung tâm giảng dạy AI THPT<small id="sub"></small></h1>
-  <input type="search" id="q" placeholder="Tìm tên bài, mã YCCĐ, từ khóa" aria-label="Tìm kiếm">
-  <span class="tools" id="tools"></span>
- </div>
- <nav class="tabs" id="tabs" aria-label="Chọn khối"></nav>
-</div></header>
-<main class="wrap" id="main"></main>
-<footer><div class="wrap">
- Nội dung bám khung yêu cầu cần đạt Chương trình giáo dục AI (QĐ 2422/QĐ-BGDĐT). <br>
- GV thiết kế, rà soát và chịu trách nhiệm về nội dung: Lê Minh Sang-Trần Thị Hòa
-</div></footer>
+<body class="bg-slate-100 text-slate-900">
 
-<div id="pv" hidden role="dialog" aria-modal="true" aria-label="Chế độ trình chiếu">
- <div class="bar"><span id="pvt"></span><button id="pvx">Đóng (Esc)</button></div>
- <div class="sl" id="sl"></div>
- <div class="nav"><button id="pvp">Trước</button><span id="pvn"></span><button id="pvf">Sau</button></div>
+<!-- MODAL CÀI ĐẶT WORKER -->
+<div id="modalCfg" class="fixed inset-0 bg-slate-900/60 hidden items-center justify-center z-50 p-4">
+  <div class="bg-white rounded-2xl max-w-lg w-full p-6 space-y-4 shadow-2xl">
+    <div class="flex justify-between items-center">
+      <h3 class="text-lg font-bold text-slate-900">⚙️ Kết nối Cloudflare Workers AI</h3>
+      <button onclick="closeCfg()" class="text-slate-400 hover:text-slate-700 font-bold text-xl">✕</button>
+    </div>
+    <p class="text-sm text-slate-600">Dán đường dẫn Worker của bạn để gọi AI thật. Nếu để trống hoặc mất mạng trên lớp, hệ thống tự động dùng <b>Chế độ Mô phỏng Sư phạm (Offline Sandbox)</b> với lời giải chuẩn cho cả 36 tiết.</p>
+    <div>
+      <label class="text-sm font-semibold block mb-1">URL Cloudflare Worker:</label>
+      <input id="wkInput" placeholder="https://ai-school-proxy.ten-ban.workers.dev">
+    </div>
+    <div id="testRes" class="text-sm hidden p-2.5 rounded-lg"></div>
+    <div class="flex gap-2 justify-end pt-2">
+      <button class="btn" onclick="testWorker()">🔌 Kiểm tra kết nối</button>
+      <button class="btn pri" onclick="saveCfg()">💾 Lưu cấu hình</button>
+    </div>
+  </div>
 </div>
 
+<!-- HEADER ĐIỀU HƯỚNG 36 TIẾT -->
+<header class="bg-slate-900 text-white p-3.5 space-y-2.5 shadow-md">
+  <div class="flex flex-wrap items-center gap-2">
+    <span class="text-xl font-extrabold tracking-tight mr-1">🔬 AI Glass-Box Studio <span class="text-xs bg-amber-400 text-slate-900 px-2 py-0.5 rounded-full align-middle">PRO</span></span>
+    <div id="grades" class="flex gap-1"></div>
+    <select id="lesson" class="!w-auto max-w-md text-slate-900 font-semibold text-sm"></select>
+    <span id="code" class="badge bg-indigo-500 text-white"></span>
+    <span id="risk" class="badge"></span>
+    <div class="ml-auto flex flex-wrap items-center gap-2">
+      <button class="btn text-slate-900 text-xs" onclick="toggleProj()" title="Phóng to chữ khi chiếu máy chiếu">📽️ Máy chiếu</button>
+      <label class="flex items-center gap-1.5 text-sm bg-slate-800 px-2.5 py-1.5 rounded-lg cursor-pointer border border-slate-700">
+        <input type="checkbox" id="teacher" class="!w-auto"> <span>👩‍🏫 Góc Giáo viên</span>
+      </label>
+      <button class="btn text-slate-900 text-xs" onclick="openCfg()">⚙️ Worker</button>
+      <span id="status" class="badge"></span>
+    </div>
+  </div>
+
+  <!-- Thanh chọn nhanh chế độ + Thẻ bài học -->
+  <div class="flex flex-wrap items-center justify-between gap-2 text-xs">
+    <div class="flex flex-wrap gap-1.5" id="presets"></div>
+    <div class="text-slate-300">💡 <i>Mẹo: Chọn tiết học ở trên → Bấm <b>▶ Chạy AI</b> → Đọc khung <b>"Giải thích kết nối bài học"</b> bên dưới mỗi kết quả.</i></div>
+  </div>
+
+  <!-- Bảng sư phạm dành cho Giáo viên -->
+  <div id="tnote" class="hidden bg-amber-50 text-slate-900 rounded-xl p-3 text-sm border border-amber-300 space-y-1"></div>
+</header>
+
+<!-- NỘI DUNG CHÍNH 2 CỘT -->
+<main class="grid lg:grid-cols-12 gap-4 p-4 max-w-[1600px] mx-auto">
+
+  <!-- CỘT TRÁI: ĐẦU VÀO & BÀI TOÁN (5 CỘT) -->
+  <section class="lg:col-span-5 space-y-3.5">
+    <div class="card space-y-2.5">
+      <div class="flex justify-between items-center">
+        <b class="text-indigo-900">1. Bài toán & Câu lệnh (Prompt)</b>
+        <span class="text-xs text-slate-500">Bước 1: Xác định vấn đề</span>
+      </div>
+      <select id="task" class="text-sm font-medium bg-slate-50">
+        <option value="chat">💬 Sinh văn bản & Lập luận (LLM – Lớp 10, 11, 12)</option>
+        <option value="embedding">🧬 Phân tích Token & Vector Embedding (NLP – Lớp 11)</option>
+        <option value="vision">👁️ Nhận diện hình ảnh (Computer Vision – Lớp 10, 11, 12)</option>
+      </select>
+
+      <div class="flex gap-4 text-sm bg-slate-50 p-2 rounded-lg">
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="pm" value="free" checked class="!w-auto" onchange="pmode()"> Prompt tự do</label>
+        <label class="flex items-center gap-1.5 cursor-pointer"><input type="radio" name="pm" value="four" class="!w-auto" onchange="pmode()"> Prompt chuẩn 4 thành phần (Tiết 8 Lớp 10)</label>
+      </div>
+
+      <textarea id="prompt" rows="4" placeholder="Nhập tình huống hoặc câu lệnh gửi cho AI..."></textarea>
+
+      <div id="four" class="hidden space-y-1.5 bg-indigo-50/60 p-2.5 rounded-xl border border-indigo-100">
+        <div class="text-xs font-bold text-indigo-800">Cấu trúc Prompt 4 thành phần (không phải câu thần chú, mà là bản mô tả nhiệm vụ):</div>
+        <input id="p1" class="text-sm" placeholder="1. Mục tiêu: AI cần làm gì? (VD: Giải thích quang hợp)">
+        <input id="p2" class="text-sm" placeholder="2. Bối cảnh: Ai đọc, trình độ nào? (VD: Học sinh lớp 10)">
+        <input id="p3" class="text-sm" placeholder="3. Ràng buộc: Độ dài, nguồn? (VD: Tối đa 150 từ, bám sát SGK)">
+        <input id="p4" class="text-sm" placeholder="4. Định dạng đầu ra: Bảng, gạch đầu dòng, 3 ý chính...">
+      </div>
+
+      <!-- Các nút kỹ thuật Prompt nâng cao (Lớp 11 Tiết 6) -->
+      <div class="space-y-1">
+        <div class="text-xs text-slate-500 font-medium">Chèn nhanh kỹ thuật Prompt (Lớp 11 – Tiết 6):</div>
+        <div class="flex flex-wrap gap-1.5 text-xs">
+          <button class="btn" onclick="ins('Phân loại câu sau thành Tích cực / Trung tính / Tiêu cực: ')">Zero-shot</button>
+          <button class="btn" onclick="ins('Ví dụ mẫu:\n- Tích cực: \"Giao hàng nhanh, chất lượng tốt.\"\n- Tiêu cực: \"Sản phẩm hỏng, rất thất vọng.\"\nHãy phân loại câu: ')">Few-shot</button>
+          <button class="btn" onclick="ins('\nHãy suy luận từng bước (Step-by-step), giải thích lý do trước khi kết luận.')">Chain-of-thought</button>
+          <button class="btn" onclick="ins('\nChia nhiệm vụ thành 3 bước nhỏ, chỉ thực hiện Bước 1 và chờ tôi kiểm tra trước.')">Chia nhỏ nhiệm vụ</button>
+        </div>
+      </div>
+
+      <div id="pii" class="hidden bg-red-50 border border-red-300 text-red-800 rounded-xl p-2.5 text-sm"></div>
+    </div>
+
+    <!-- Khối đầu vào ảnh -->
+    <div class="card space-y-2">
+      <div class="flex justify-between items-center">
+        <b class="text-indigo-900">2. Đầu vào Thị giác máy tính (Vision)</b>
+        <span class="text-xs text-slate-500">Minh họa CV & Dữ liệu</span>
+      </div>
+      <div class="grid grid-cols-3 gap-2" id="samples"></div>
+      <div class="flex items-center gap-2">
+        <input type="file" accept="image/*" id="file" class="text-xs">
+        <button class="btn text-xs !py-1.5 shrink-0" onclick="clearImg()">Xóa ảnh</button>
+      </div>
+      <img id="prev" class="max-h-28 rounded-lg border hidden mx-auto">
+    </div>
+
+    <!-- Khối tham số mô hình -->
+    <div class="card space-y-2.5">
+      <b class="text-indigo-900 block">3. Cấu hình Mô hình & Vận hành</b>
+      <select id="tier" class="text-sm">
+        <option value="fast">⚡ Llama-3.1-8B (Nhẹ – Nhanh – Phù hợp Edge/Phản hồi tức thì)</option>
+        <option value="smart">🧠 Llama-3.3-70B (Lớn – Suy luận sâu – Cloud mạnh)</option>
+      </select>
+      <div>
+        <div class="flex justify-between text-xs mb-1">
+          <span>Độ sáng tạo (Temperature): <b id="tv" class="text-indigo-700">0.5</b></span>
+          <span class="text-slate-500">0.0 = Chắc chắn, lặp lại | 1.0 = Đa dạng, dễ "bịa"</span>
+        </div>
+        <input type="range" id="temp" min="0" max="1" step="0.1" value="0.5" oninput="tv.textContent=this.value">
+      </div>
+      <div class="flex gap-2 pt-1">
+        <button class="btn pri flex-1 text-base py-2.5 shadow" onclick="run(false)">▶ Chạy AI & Phân tích</button>
+        <button id="hall" class="btn hidden bg-amber-100 border-amber-400 text-amber-900 text-sm" onclick="run(true)" title="Cố tình tạo thông tin sai để HS tập kiểm chứng">🧪 Tạo lỗi ảo giác</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- CỘT PHẢI: KHÔNG GIAN GIẢI PHẪU 5 TAB (7 CỘT) -->
+  <section class="lg:col-span-7 space-y-3">
+    <div class="flex flex-wrap gap-1.5" id="tabs"></div>
+
+    <!-- TAB 0: KẾT QUẢ & KIỂM CHỨNG -->
+    <div id="t0" class="card space-y-3.5">
+      <div class="flex justify-between items-center border-b pb-2">
+        <span class="font-bold text-slate-800">Kết quả từ Hệ thống AI</span>
+        <span id="metaBadge" class="text-xs text-slate-500">Sẵn sàng chạy tình huống</span>
+      </div>
+
+      <div id="out" class="min-h-[110px] whitespace-pre-wrap leading-relaxed bg-slate-50 p-3.5 rounded-xl border border-slate-200">Bấm <b>▶ Chạy AI & Phân tích</b> để xem kết quả và phần giải thích kết nối kiến thức bài học.</div>
+
+      <!-- Khung giải thích sư phạm động cho Tab 0 -->
+      <div id="exp0" class="explain-box">
+        <b>🎓 Giải thích kết nối bài học:</b> AI không tự "hiểu" như con người mà dự đoán từ tiếp theo dựa trên xác suất và dữ liệu đã học. Vì vậy, kết quả AI luôn cần con người đọc lại, đối chiếu và chịu trách nhiệm cuối cùng (<i>Lớp 10 – Tiết 1 & Tiết 2</i>).
+      </div>
+
+      <!-- Quy trình 3 pha -->
+      <div class="bg-emerald-50/70 border border-emerald-200 rounded-xl p-3 text-sm space-y-1.5">
+        <b class="text-emerald-900">🛡️ Thực hành Quy trình sử dụng AI an toàn 3 pha (Lớp 11 – Tiết 1):</b>
+        <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="!w-auto mt-1"> <span><b>Pha TRƯỚC:</b> Đã xác định rõ mục tiêu học tập, không đưa thông tin cá nhân/nhạy cảm (SĐT, CCCD, mật khẩu) vào câu lệnh.</span></label>
+        <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="!w-auto mt-1"> <span><b>Pha TRONG:</b> Đã viết prompt rõ ràng (mục tiêu, bối cảnh, ràng buộc, định dạng) và đọc phản biện từng ý AI trả lời.</span></label>
+        <label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="!w-auto mt-1"> <span><b>Pha SAU:</b> Đã kiểm chứng thông tin với nguồn độc lập (SGK, thầy cô, tài liệu chính thống) trước khi sử dụng.</span></label>
+      </div>
+
+      <!-- Quyền kiểm soát của con người -->
+      <div>
+        <div class="text-xs font-semibold text-slate-600 mb-1.5">Quyền can thiệp của con người (Lớp 10 Tiết 2 & Lớp 12 Tiết 1):</div>
+        <div class="flex flex-wrap gap-2 text-sm">
+          <button class="btn" onclick="ctl('✋ ĐÃ DỪNG: Con người từ chối dùng kết quả này vì chưa đủ độ tin cậy.')">✋ Dừng sử dụng</button>
+          <button class="btn" onclick="ctl('🚩 ĐÃ BÁO LỖI: Ghi nhận sai sót gửi về người vận hành để cải tiến hệ thống.')">🚩 Báo cáo sai sót</button>
+          <button class="btn" onclick="ctl('✏️ ĐÃ CAN THIỆP: Học sinh/Giáo viên đã chỉnh sửa, bổ sung lập luận của riêng mình.')">✏️ Chỉnh sửa & Tiếp quản</button>
+        </div>
+        <div id="ctl" class="text-sm font-semibold text-emerald-700 mt-1.5"></div>
+      </div>
+    </div>
+
+    <!-- TAB 1: GIẢI PHẪU KỸ THUẬT (NLP, ANN, ML) -->
+    <div id="t1" class="hidden space-y-3.5">
+      <!-- 1. NLP Token & Vector -->
+      <div class="card space-y-2.5">
+        <div class="flex justify-between items-center">
+          <b>🧬 1. Xử lý Ngôn ngữ Tự nhiên (NLP): Tách Token & Vector Embedding</b>
+          <span class="badge bg-indigo-100 text-indigo-800">Lớp 11 – Tiết 7</span>
+        </div>
+        <div class="text-xs text-slate-600">Các mảnh từ (Token) được tách ra từ câu lệnh của bạn (kèm ID trong từ điển):</div>
+        <div id="tok" class="flex flex-wrap gap-1.5 p-2 bg-slate-50 rounded-lg border"></div>
+        <div class="text-xs text-slate-600">Biểu diễn số học (Vector Embedding) <span id="dim" class="font-semibold"></span>:</div>
+        <div id="vec" class="flex items-end gap-1.5 h-24 p-2 bg-slate-50 rounded-lg border"></div>
+        <div class="explain-box">
+          <b>🎓 Ý nghĩa bài học:</b> Máy tính không đọc được chữ viết như mắt người. Nó phải cắt văn bản thành các <b>Token</b> (từ/cụm từ), sau đó mã hóa thành dãy số gọi là <b>Vector Embedding</b>. Hai câu có ý nghĩa gần nhau sẽ có các thanh vector có hình dạng tương tự nhau trong không gian toán học!
+        </div>
+      </div>
+
+      <!-- 2. Mạng nơ-ron nhân tạo ANN -->
+      <div class="card space-y-2.5">
+        <div class="flex justify-between items-center">
+          <b>🧠 2. Mạng Nơ-ron Nhân tạo (ANN 2-3-1) học bài toán logic XOR</b>
+          <span class="badge bg-indigo-100 text-indigo-800">Lớp 11 – Tiết 8</span>
+        </div>
+        <canvas id="ann" width="620" height="230" class="w-full bg-slate-50 rounded-xl border"></canvas>
+        <div class="flex flex-wrap items-center gap-2 text-sm">
+          <button class="btn" onclick="fwd()">➡️ 1. Lan truyền xuôi (Dự đoán)</button>
+          <button class="btn pri" onclick="train(60)">🔄 2. Lan truyền ngược ×60 (Học & Sửa trọng số)</button>
+          <button class="btn" onclick="initNet()">↺ Reset mạng</button>
+          <span id="loss" class="font-bold text-indigo-700 ml-auto"></span>
+        </div>
+        <div class="explain-box">
+          <b>🎓 Ý nghĩa bài học:</b> Đường nối <span class="text-indigo-700 font-bold">màu xanh</span> là trọng số dương (kích thích), <span class="text-red-600 font-bold">màu đỏ</span> là trọng số âm (ức chế); nét càng dày thì ảnh hưởng càng lớn. Ban đầu mạng đoán bừa (sai số cao). Khi bấm <b>Lan truyền ngược</b>, mạng tự điều chỉnh độ dày các đường nối để giảm sai số (Loss) về gần 0 — đó chính là bản chất của quá trình <b>"học máy"</b>!
+        </div>
+      </div>
+
+      <!-- 3. Phân lớp KNN & Phân cụm K-means -->
+      <div class="card space-y-2.5">
+        <div class="flex justify-between items-center">
+          <b>📊 3. Học máy: Phân cụm (K-means) & Phân lớp (KNN)</b>
+          <span class="badge bg-indigo-100 text-indigo-800">Lớp 11 – Tiết 9</span>
+        </div>
+        <canvas id="km" width="620" height="220" class="w-full bg-slate-50 rounded-xl border cursor-crosshair"></canvas>
+        <div class="flex flex-wrap items-center gap-2 text-sm">
+          <button class="btn pri" onclick="kstep()">📍 Bước K-means (Gom nhóm không nhãn)</button>
+          <button class="btn" onclick="kinit()">🎲 Tạo dữ liệu mới</button>
+          <span class="text-xs text-slate-600">👉 <b>Bấm chuột vào vùng trống</b> trên hình để thử thuật toán <b>KNN (K=5 láng giềng gần nhất)</b>.</span>
+        </div>
+        <div id="mlNote" class="explain-box">
+          <b>🎓 Ý nghĩa bài học:</b> <b>K-means (Học không giám sát)</b> tự tìm tâm cụm (hình vuông) để gom các khách hàng có hành vi giống nhau mà không cần nhãn trước (như Shopee phân nhóm khách hàng). Còn khi bạn bấm chuột thêm điểm mới, <b>KNN (Học có giám sát)</b> sẽ nhìn 5 điểm gần nhất để quyết định điểm mới thuộc nhóm màu nào!
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: LUỒNG HỆ THỐNG, ĐIỂM NGHẼN & CẢM BIẾN -->
+    <div id="t2" class="hidden space-y-3.5">
+      <div class="card space-y-3">
+        <div class="flex justify-between items-center">
+          <b>⚙️ 1. Luồng vận hành thời gian thực & Điểm nghẽn (Bottleneck)</b>
+          <span class="badge bg-indigo-100 text-indigo-800">Lớp 11 – Tiết 10 & 11</span>
+        </div>
+        <div id="pipe" class="grid grid-cols-2 md:grid-cols-6 gap-2 text-center text-sm"></div>
+        <div id="bn" class="explain-box"></div>
+
+        <div class="bg-slate-50 p-3 rounded-xl border space-y-1.5">
+          <div class="flex justify-between text-sm">
+            <span><b>Luồng điều khiển:</b> Ngưỡng tin cậy (Confidence Threshold): <b id="thv" class="text-indigo-700">0.75</b></span>
+            <span class="text-xs text-slate-500">Kéo thanh trượt để xem khi nào AI tự chạy, khi nào phải hỏi người</span>
+          </div>
+          <input type="range" id="th" min="0.4" max="0.95" step="0.05" value="0.75" oninput="thv.textContent=this.value;pipe()">
+          <div id="ctrl" class="text-sm font-semibold pt-1"></div>
+        </div>
+      </div>
+
+      <!-- Mô phỏng Cảm biến & Hồi quy dự đoán -->
+      <div class="card space-y-2.5">
+        <div class="flex justify-between items-center">
+          <b>📡 2. Giả lập Dữ liệu Cảm biến (Sensors) & AI Dự đoán số (Regression)</b>
+          <span class="badge bg-indigo-100 text-indigo-800">Lớp 10 Tiết 9 & Lớp 11 Tiết 7</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-3 items-center">
+          <div class="space-y-2 text-sm">
+            <label>Mật độ phương tiện từ cảm biến giao thông (%): <b id="sensVal" class="text-indigo-700">65%</b>
+              <input type="range" id="sens" min="10" max="100" value="65" oninput="updateSens()">
+            </label>
+            <div id="sensOut" class="p-2.5 rounded-lg bg-slate-50 border font-medium"></div>
+          </div>
+          <div class="explain-box !text-xs">
+            <b>🎓 Phân biệt 3 công nghệ AI:</b><br>
+            • <b>Phân loại (Classification):</b> Trả lời nhãn rời rạc (<i>Thông thoáng / Đông / Tắc đường</i>).<br>
+            • <b>Dự đoán (Regression):</b> Ước lượng con số liên tục (<i>Thời gian di chuyển dự kiến: 24 phút</i>).<br>
+            • <b>Tạo sinh (Generative AI):</b> Viết thông báo cảnh báo giao thông gửi người dân.
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: ĐÁNH GIÁ MÔ HÌNH, RỦI RO & TRADE-OFF -->
+    <div id="t3" class="hidden space-y-3.5">
+      <!-- Ma trận nhầm lẫn -->
+      <div class="card space-y-2.5">
+        <div class="flex justify-between items-center">
+          <b>🎯 1. Ma trận nhầm lẫn & Chỉ số đánh giá mô hình</b>
+          <span class="badge bg-indigo-100 text-indigo-800">Lớp 12 – Tiết 9</span>
+        </div>
+        <div class="grid grid-cols-2 md:grid-cols-4 gap-2 text-xs">
+          <label class="bg-emerald-50 p-2 rounded-lg border border-emerald-200"><b>TP</b> (Đúng là Có, AI đoán Có)<input type="number" id="tp" value="85" oninput="cm()" class="mt-1 bg-white"></label>
+          <label class="bg-red-50 p-2 rounded-lg border border-red-200"><b>FN</b> (Thực tế Có, AI bỏ sót)<input type="number" id="fn" value="15" oninput="cm()" class="mt-1 bg-white"></label>
+          <label class="bg-amber-50 p-2 rounded-lg border border-amber-200"><b>FP</b> (Thực tế Không, AI báo nhầm)<input type="number" id="fp" value="10" oninput="cm()" class="mt-1 bg-white"></label>
+          <label class="bg-slate-50 p-2 rounded-lg border"><b>TN</b> (Đúng là Không, AI đoán Không)<input type="number" id="tn" value="90" oninput="cm()" class="mt-1 bg-white"></label>
+        </div>
+        <div id="cmo" class="grid grid-cols-2 md:grid-cols-4 gap-2 text-center"></div>
+        <div class="explain-box">
+          <b>🎓 Ý nghĩa thực tiễn:</b> Không chỉ nhìn mỗi <b>Accuracy (Độ chính xác tổng thể)</b>! Trong y tế (tầm soát ung thư), bỏ sót bệnh nhân (<b>FN</b>) cực kỳ nguy hiểm nên cần tối ưu <b>Recall</b>. Ngược lại, hệ thống kỷ luật học sinh đi muộn cần tránh bắt nhầm người vô tội (<b>FP</b>) nên phải ưu tiên <b>Precision</b>.
+        </div>
+      </div>
+
+      <!-- Ma trận đánh giá rủi ro (Lớp 11 Tiết 4) -->
+      <div class="card space-y-2.5">
+        <div class="flex justify-between items-center">
+          <b>⚠️ 2. Ma trận đánh giá Rủi ro AI (Khả năng xảy ra × Mức độ hậu quả)</b>
+          <span class="badge bg-indigo-100 text-indigo-800">Lớp 11 – Tiết 4</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-3 text-sm">
+          <label>Khả năng xảy ra sự cố (1 = Hiếm, 3 = Thường xuyên):
+            <select id="rProb" onchange="calcRisk()"><option value="1">1 – Thấp (Hiếm gặp)</option><option value="2" selected>2 – Trung bình (Có thể xảy ra)</option><option value="3">3 – Cao (Rất dễ xảy ra)</option></select>
+          </label>
+          <label>Mức độ hậu quả nếu sai (1 = Nhẹ, 3 = Nghiêm trọng):
+            <select id="rImp" onchange="calcRisk()"><option value="1">1 – Nhẹ (Dễ sửa ngay)</option><option value="2">2 – Trung bình (Ảnh hưởng điểm số/uy tín)</option><option value="3" selected>3 – Nghiêm trọng (Sức khỏe, pháp lý, danh dự)</option></select>
+          </label>
+        </div>
+        <div id="riskOut" class="p-3 rounded-xl font-medium text-sm"></div>
+      </div>
+
+      <!-- Trade-off Edge/Cloud & 4 Công cụ -->
+      <div class="grid md:grid-cols-2 gap-3.5">
+        <div class="card overflow-x-auto text-sm space-y-2">
+          <div class="flex justify-between items-center"><b>⚖️ Đánh đổi: Edge vs Cloud vs Hybrid</b><span class="text-xs text-indigo-700 font-semibold">12 – Tiết 10</span></div>
+          <table class="w-full border-collapse text-left">
+            <tr class="bg-slate-100 border-b"><th class="p-1.5">Tiêu chí</th><th class="p-1.5">Edge (Tại máy)</th><th class="p-1.5">Cloud (Đám mây)</th><th class="p-1.5">Hybrid</th></tr>
+            <tr class="border-b"><td class="p-1.5 font-medium">Tốc độ</td><td class="p-1.5 text-emerald-700 font-semibold">Rất nhanh</td><td class="p-1.5">Phụ thuộc mạng</td><td class="p-1.5">Cân bằng</td></tr>
+            <tr class="border-b"><td class="p-1.5 font-medium">Riêng tư</td><td class="p-1.5 text-emerald-700 font-semibold">Cao (dữ liệu ở máy)</td><td class="p-1.5">Gửi lên server</td><td class="p-1.5">Linh hoạt</td></tr>
+            <tr><td class="p-1.5 font-medium">Sức mạnh</td><td class="p-1.5">Giới hạn</td><td class="p-1.5 text-indigo-700 font-semibold">Rất mạnh</td><td class="p-1.5">Tối ưu</td></tr>
+          </table>
+        </div>
+
+        <div class="card overflow-x-auto text-sm space-y-2">
+          <div class="flex justify-between items-center"><b>🛠️ 4 Công cụ làm dự án AI THPT</b><span class="text-xs text-indigo-700 font-semibold">12 – Tiết 8</span></div>
+          <table class="w-full border-collapse text-left">
+            <tr class="bg-slate-100 border-b"><th class="p-1.5">Công cụ</th><th class="p-1.5">Lập trình</th><th class="p-1.5">Phù hợp nhất cho</th></tr>
+            <tr class="border-b"><td class="p-1.5 font-semibold">Teachable Machine</td><td class="p-1.5">Không code</td><td class="p-1.5">Nhận diện ảnh/âm thanh nhanh</td></tr>
+            <tr class="border-b"><td class="p-1.5 font-semibold">ML5.js</td><td class="p-1.5">JS cơ bản</td><td class="p-1.5">Tích hợp AI lên trang web</td></tr>
+            <tr class="border-b"><td class="p-1.5 font-semibold">TensorFlow.js</td><td class="p-1.5">JS nâng cao</td><td class="p-1.5">Tùy chỉnh sâu mô hình web</td></tr>
+            <tr><td class="p-1.5 font-semibold">MIT App Inventor</td><td class="p-1.5">Kéo thả khối</td><td class="p-1.5">Làm ứng dụng điện thoại có AI</td></tr>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: VÒNG ĐỜI, ĐẠO ĐỨC & BẢN KHAI BÁO MINH BẠCH -->
+    <div id="t4" class="hidden space-y-3.5">
+      <div class="grid md:grid-cols-2 gap-3.5">
+        <div class="card space-y-1.5">
+          <b>🔄 Vòng đời AI 6 giai đoạn & Điểm kiểm soát</b>
+          <div class="text-xs text-slate-500">Đánh dấu các khâu con người đã kiểm duyệt (Lớp 12 – Tiết 1):</div>
+          <div id="life" class="text-sm space-y-1.5 pt-1"></div>
+        </div>
+        <div class="card space-y-1.5">
+          <b>🧭 6 Nguyên tắc Đạo đức & Trách nhiệm</b>
+          <div class="text-xs text-slate-500">Đối chiếu sản phẩm AI của nhóm (Lớp 12 – Tiết 3 & 4):</div>
+          <div id="ethics" class="text-sm space-y-1.5 pt-1"></div>
+        </div>
+      </div>
+
+      <div class="card space-y-2.5">
+        <div class="flex justify-between items-center">
+          <b>📄 Bản Khai Báo Minh Bạch Sử Dụng AI (Dùng cho Báo cáo Dự án)</b>
+          <span class="badge bg-emerald-100 text-emerald-800">Lớp 10, 11, 12 – Tiết 12</span>
+        </div>
+        <div class="grid md:grid-cols-2 gap-2">
+          <input id="self" class="text-sm" placeholder="Nhập phần con người tự làm (VD: Tự phân tích, viết lập luận...)" oninput="decl()">
+          <input id="ver" class="text-sm" placeholder="Nhập cách kiểm chứng (VD: Đối chiếu SGK Tin học, chạy thử 20 mẫu...)" oninput="decl()">
+        </div>
+        <textarea id="decl" rows="8" class="font-mono text-xs bg-slate-50"></textarea>
+        <div class="flex flex-wrap gap-2">
+          <button class="btn pri" onclick="copyDecl()">📋 Sao chép Bản khai báo</button>
+          <button class="btn" onclick="dl()">⬇️ Tải về file .txt</button>
+        </div>
+        <div class="explain-box">
+          <b>🎓 Thông điệp cốt lõi toàn khóa học:</b> Dùng AI không phải là gian lận nếu bạn dùng đúng quy trình, tự thực hiện phần tư duy cốt lõi, kiểm chứng kết quả và <b>khai báo minh bạch</b> những gì AI đã hỗ trợ.
+        </div>
+      </div>
+    </div>
+
+  </section>
+</main>
+
 <script>
-/* ===== CẤU HÌNH: sửa tại đây ===== */
-const C={
-  ten:"Tổ Tin học - Trường THPT chuyên Bình Long",            // tên tổ/trường hiển thị dưới tiêu đề
-  nam:"2026–2027",             // phiên bản năm học
-  labBase:"https://leminhsang-ai-lab.hf.space/", // nơi đặt Lab trên Hugging Face (để "" nếu Lab nằm cùng kho GitHub)
-  repo:"",                     // ví dụ "https://github.com/ten-to-chuc/ai-thpt" (bật 2 nút nhân bản/tải offline)
-  /* Liệt kê tài nguyên ĐÃ CÓ thật để bật liên kết. Dạng "khối-tiết:loại"
-     loại: bai (kế hoạch bài), slide (trình chiếu), phieu (phiếu học tập), lab
-     Ví dụ: ["10-01:slide","10-01:lab"] */
-  ready:["10-01:slide","10-02:slide","10-03:slide","10-04:slide","10-05:slide","10-06:slide","10-07:slide","10-08:slide","10-09:slide","10-10:slide","10-11:slide","10-12:slide","11-01:slide","11-02:slide","11-03:slide","11-04:slide","11-05:slide","11-06:slide","11-07:slide","11-08:slide","11-09:slide","11-10:slide","11-11:slide","11-12:slide","12-01:slide","12-02:slide","12-03:slide","12-04:slide","12-05:slide","12-06:slide","12-07:slide","12-08:slide","12-09:slide","12-10:slide","12-11:slide","12-12:slide","10-01:lab"]
+const $ = id => document.getElementById(id);
+
+// DỮ LIỆU 36 TIẾT HỌC ĐẦY ĐỦ: MÃ YCCĐ, TÊN BÀI, TAB MẶC ĐỊNH, MỨC RỦI RO, TÌNH HUỐNG MẪU, GỢI Ý GV & LỜI GIẢI MẪU OFFLINE
+const LESSONS = [
+  // LỚP 10
+  {g:10,n:1,c:'10.A1.1',t:'Vai trò của con người trong hệ thống AI',tab:0,r:'Thấp',
+   sc:'Bạn Nam dùng ChatGPT viết xong bài văn trong 10 giây rồi copy nguyên văn nộp cho cô giáo. Hãy phân tích: ai làm gì, và ai chịu trách nhiệm?',
+   gv:'Hỏi cả lớp: "AI có tự mở máy tính để viết bài không?". Dẫn dắt học sinh thấy 3 vai trò của con người: Người dùng – Người vận hành – Người tùy chỉnh.',
+   ans:'**Phân tích vai trò & trách nhiệm (Lớp 10 – Tiết 1):**\n- **AI làm gì:** Chỉ thực hiện việc sinh văn bản dựa trên câu lệnh nhận được.\n- **Con người (Nam) làm gì:** Là *Người dùng* đặt yêu cầu và quyết định nộp bài.\n- **Trách nhiệm thuộc về ai:** Thuộc hoàn toàn về bạn Nam, vì AI chỉ là công cụ hỗ trợ, không có tư cách pháp lý hay đạo đức để chịu trách nhiệm thay con người.'},
+  {g:10,n:2,c:'10.A1.2',t:'Sự cần thiết con người kiểm soát AI',tab:0,r:'Trung bình',
+   sc:'Nhà trường dự định lắp camera AI tự động nhận diện học sinh đi học muộn và gửi tin nhắn kỷ luật ngay về cho phụ huynh. Cần có những điểm kiểm soát nào của con người?',
+   gv:'Cho HS thử kéo thanh "Ngưỡng tin cậy" ở Tab 3 để thấy nếu AI nhận nhầm (ánh sáng yếu, học sinh sinh đôi) mà không có thầy cô duyệt thì hậu quả ra sao.',
+   ans:'**Các điểm kiểm soát bắt buộc của con người (Lớp 10 – Tiết 2):**\n1. **Minh bạch:** Thông báo rõ cho học sinh và phụ huynh biết hệ thống AI đang hoạt động.\n2. **Ngưỡng tin cậy & Phê duyệt:** Nếu độ tin cậy thấp hoặc gắn nhãn "đi muộn", phải chuyển cho giáo viên/giám thị xác nhận trước khi gửi thông báo.\n3. **Quyền khiếu nại:** Cho phép học sinh xem lại ảnh và đính chính nếu AI nhận diện sai.'},
+  {g:10,n:3,c:'10.B1.1',t:'Nhận diện rủi ro của sản phẩm AI',tab:3,r:'Trung bình',
+   sc:'Một ứng dụng chỉnh sửa ảnh AI miễn phí yêu cầu quyền truy cập toàn bộ thư viện ảnh, danh bạ và vị trí GPS của điện thoại. Hãy chỉ ra các rủi ro tiềm ẩn.',
+   gv:'Mở Tab 4 (Ma trận Rủi ro) để học sinh tự chấm điểm Khả năng × Hậu quả của việc lộ dữ liệu khuôn mặt.',
+   ans:'**Nhận diện rủi ro (Lớp 10 – Tiết 3):**\n- **Rò rỉ dữ liệu riêng tư:** Ảnh cá nhân, khuôn mặt có thể bị thu thập để huấn luyện mô hình trái phép hoặc tạo Deepfake.\n- **Thu thập quá mức (Over-collection):** Ứng dụng sửa ảnh không cần danh bạ hay GPS; đây là dấu hiệu lạm dụng quyền truy cập.'},
+  {g:10,n:4,c:'10.B2.1',t:'Quy định pháp luật liên quan đến sử dụng AI',tab:0,r:'Trung bình',
+   sc:'Một học sinh dùng công cụ AI ghép mặt bạn cùng lớp vào một tài khoản mạng xã hội giả mạo để trêu chọc. Hành vi này vi phạm quy định pháp luật nào?',
+   gv:'Nhấn mạnh quyền nhân thân đối với hình ảnh (Bộ luật Dân sự) và Luật An ninh mạng; không gian mạng không phải là nơi vô danh.',
+   ans:'**Phân tích pháp lý (Lớp 10 – Tiết 4):**\n- **Xâm phạm quyền hình ảnh cá nhân:** Việc sử dụng hình ảnh của người khác mà không được sự đồng ý là vi phạm Bộ luật Dân sự.\n- **Vi phạm Luật An ninh mạng:** Tạo tài khoản giả mạo, bôi nhọ danh dự nhân phẩm người khác có thể bị xử phạt hành chính hoặc truy cứu trách nhiệm tùy mức độ.'},
+  {g:10,n:5,c:'10.B2.2',t:'Hành vi vi phạm pháp luật và đạo đức khi dùng AI',tab:0,r:'Cao',
+   sc:'Một bạn dùng AI giả giọng nói của giáo viên chủ nhiệm gọi điện xin phép nghỉ học. Hãy phân tích mức độ vi phạm đạo đức và pháp luật của hành vi này.',
+   gv:'Tình huống rủi ro Cao: phân tích cả mặt đạo đức (gian dối, mất niềm tin) lẫn mặt pháp luật (giả mạo danh tính).',
+   ans:'**Đánh giá vi phạm (Lớp 10 – Tiết 5):**\n- **Về đạo đức:** Gian dối trong học đường, làm xói mòn sự tin tưởng giữa nhà trường, gia đình và học sinh.\n- **Về pháp luật:** Giả mạo danh tính và giọng nói của người khác để lừa dối là hành vi bị nghiêm cấm theo quy định về an toàn thông tin và an ninh mạng.'},
+  {g:10,n:6,c:'10.B3.1',t:'Đạo đức trong vận hành và sáng tạo AI',tab:0,r:'Trung bình',
+   sc:'Một hệ thống AI lọc hồ sơ tuyển dụng tự động loại bỏ phần lớn ứng viên nữ vì dữ liệu lịch sử 10 năm trước của công ty chủ yếu là nam giới. Đây là lỗi kỹ thuật hay vấn đề đạo đức?',
+   gv:'Dẫn dắt khái niệm "Thiên vị thuật toán" (Algorithmic Bias) bắt nguồn từ dữ liệu quá khứ.',
+   ans:'**Bản chất vấn đề (Lớp 10 – Tiết 6):**\n- Đây là sự kết hợp cả **lỗi dữ liệu kỹ thuật** lẫn **vấn đề đạo đức (tính công bằng)**.\n- AI không tự "ghét" phụ nữ, nhưng nó học theo dữ liệu lịch sử vốn đã mất cân bằng, từ đó khuếch đại sự bất bình đẳng. Con người phải kiểm toán và làm sạch dữ liệu trước khi vận hành.'},
+  {g:10,n:7,c:'10.C2.1-3',t:'Khảo sát ứng dụng AI trong thực tế và học tập',tab:0,r:'Thấp',
+   sc:'Nông dân ở vùng trồng cây ăn trái khó phát hiện sớm sâu bệnh trên lá. Hãy đề xuất giải pháp ứng dụng AI bắt đầu từ vấn đề thực tế này.',
+   gv:'Nhấn mạnh nguyên tắc: "Bắt đầu từ vấn đề, không bắt đầu từ công cụ" và phân biệt AI hỗ trợ học tập vs làm thay.',
+   ans:'**Tiếp cận từ vấn đề (Lớp 10 – Tiết 7):**\n1. **Vấn đề:** Nhận biết sâu bệnh muộn làm giảm năng suất.\n2. **Giải pháp AI:** Ứng dụng Thị giác máy tính (Computer Vision) trên điện thoại chụp ảnh lá cây để nhận diện bệnh sớm và gợi ý cách xử lý.\n3. **Vai trò con người:** Kỹ sư nông nghiệp và nông dân kiểm tra lại và quyết định liều lượng thuốc an toàn.'},
+  {g:10,n:8,c:'10.C3.1-2',t:'Kỹ thuật đặt câu lệnh (Prompt) hiệu quả',tab:0,r:'Thấp',
+   sc:'So sánh 2 câu lệnh:\n- Prompt A: "Giúp mình học bài quang hợp."\n- Prompt B: "Đóng vai giáo viên Sinh học lớp 10. Dựa trên SGK, giải thích quang hợp gồm: (1) định nghĩa; (2) 3 ý chính; (3) 1 ví dụ thực tế. Tối đa 150 từ."',
+   gv:'Cho HS bật chế độ "Prompt chuẩn 4 thành phần" ở cột trái để tự viết lại một câu hỏi môn học bất kỳ.',
+   ans:'**So sánh hiệu quả Prompt (Lớp 10 – Tiết 8):**\n- **Prompt A** quá chung chung nên AI trả lời dàn trải, khó dùng.\n- **Prompt B** vượt trội vì hội đủ **4 thành phần**: *Mục tiêu* (giải thích quang hợp), *Bối cảnh* (GV Sinh học lớp 10), *Ràng buộc* (bám SGK, tối đa 150 từ), *Định dạng* (3 mục rõ ràng).'},
+  {g:10,n:9,c:'10.C3.3',t:'Một số công nghệ trong AI: Tạo sinh, Phân loại, Dự đoán',tab:2,r:'Thấp',
+   sc:'Phân biệt 3 nhóm công nghệ AI qua ví dụ thực tế: (1) Lọc thư rác Gmail, (2) Dự báo nhiệt độ ngày mai trên Google Thời tiết, (3) ChatGPT viết thơ.',
+   gv:'Mở Tab 3 phần "Giả lập Cảm biến & Dự đoán" để HS thấy sự khác biệt giữa nhãn rời rạc (Phân loại) và con số liên tục (Dự đoán).',
+   ans:'**Phân biệt 3 nhóm công nghệ AI (Lớp 10 – Tiết 9):**\n- **AI Phân loại (Classification):** Xếp dữ liệu vào nhóm có sẵn (Thư thường / Thư rác).\n- **AI Dự đoán (Prediction/Regression):** Ước lượng giá trị số trong tương lai dựa trên dữ liệu quá khứ (Nhiệt độ: 31.5°C).\n- **AI Tạo sinh (Generative AI):** Tạo ra nội dung mới hoàn toàn (văn bản, hình ảnh, âm thanh).'},
+  {g:10,n:10,c:'10.C4.1',t:'Tầm quan trọng của chất lượng dữ liệu huấn luyện',tab:1,r:'Trung bình',
+   sc:'Một nhóm học sinh huấn luyện AI phân biệt mèo và chó bằng 100 ảnh chụp trong phòng sáng. Khi đem ra sân trường nắng gắt thử nghiệm, độ chính xác tụt từ 95% xuống 60%. Vì sao?',
+   gv:'Giải thích hiện tượng học tủ (Overfitting) và dữ liệu thiếu đa dạng ("Rác vào thì rác ra" – Garbage In, Garbage Out).',
+   ans:'**Nguyên nhân & Giải pháp dữ liệu (Lớp 10 – Tiết 10):**\n- **Nguyên nhân:** Dữ liệu huấn luyện quá ít (100 ảnh) và thiếu đa dạng bối cảnh ánh sáng, góc chụp khiến mô hình bị "học vẹt" (Overfitting).\n- **Khắc phục:** Bổ sung thêm ảnh đa dạng môi trường (trong nhà, ngoài trời, nhiều giống loài) và làm sạch dữ liệu gán nhãn sai.'},
+  {g:10,n:11,c:'10.D1.1-D2.2',t:'Cấu trúc cơ bản và vấn đề phát sinh của hệ thống AI',tab:2,r:'Trung bình',
+   sc:'Phân tích cấu trúc 5 thành phần của một Chatbot tư vấn tuyển sinh cho trường THPT và nêu 2 sự cố có thể phát sinh.',
+   gv:'Chuyển sang Tab 3 để quan sát sơ đồ luồng xử lý từ Đầu vào → Tiền xử lý → Mô hình AI → Hậu xử lý → Hiển thị.',
+   ans:'**5 thành phần hệ thống Chatbot tuyển sinh (Lớp 10 – Tiết 11):**\n1. *Đầu vào:* Câu hỏi của phụ huynh/học sinh.\n2. *Dữ liệu tri thức:* Quy chế tuyển sinh, điểm chuẩn các năm.\n3. *Mô hình AI:* Xử lý ngôn ngữ tự nhiên (LLM).\n4. *Đầu ra:* Câu trả lời hiển thị trên web.\n5. *Con người giám sát:* Thầy cô ban tuyển sinh cập nhật dữ liệu và xử lý câu hỏi khó.'},
+  {g:10,n:12,c:'10.TH',t:'Báo cáo ý tưởng hệ thống AI và đánh giá tổng kết',tab:4,r:'Thấp',
+   sc:'Trình bày ý tưởng "Trợ lý AI hỗ trợ ôn tập môn Tin học lớp 10": nêu vấn đề, giải pháp, rủi ro và điền Bản khai báo minh bạch.',
+   gv:'Mở Tab 5 để hướng dẫn HS điền và tải về Bản khai báo minh bạch AI cho bài thu hoạch cuối năm lớp 10.',
+   ans:'**Khung báo cáo ý tưởng (Lớp 10 – Tiết 12):**\n- **Vấn đề:** HS cần luyện tập câu hỏi trắc nghiệm và giải thích lỗi sai ngay tại nhà.\n- **Giải pháp:** Chatbot sử dụng kho câu hỏi chuẩn của giáo viên.\n- **Cam kết:** AI chỉ gợi ý phương pháp, HS tự làm bài và luôn đối chiếu với SGK.'},
+
+  // LỚP 11
+  {g:11,n:1,c:'11.A1.1',t:'Quy trình sử dụng sản phẩm AI an toàn: Trước - Trong - Sau',tab:0,r:'Trung bình',
+   sc:'Em cần chuẩn bị bài thuyết trình về Biến đổi khí hậu bằng sự hỗ trợ của AI. Hãy xây dựng quy trình sử dụng an toàn gồm 3 pha: Trước – Trong – Sau.',
+   gv:'Nhấn mạnh với HS: Trong 3 pha, pha SAU (kiểm chứng độc lập và tự biên tập) là bước quan trọng nhất để không lệ thuộc AI.',
+   ans:'**Quy trình 3 pha an toàn (Lớp 11 – Tiết 1):**\n- **Pha TRƯỚC:** Xác định dàn ý cần tìm; tuyệt đối không nhập thông tin cá nhân của nhóm.\n- **Pha TRONG:** Đặt prompt rõ ràng, yêu cầu AI gợi ý cấu trúc và ví dụ minh họa.\n- **Pha SAU (Quan trọng nhất):** Kiểm tra lại mọi số liệu từ nguồn chính thống (Bộ TN&MT, IPCC), tự viết lời thuyết trình bằng văn phong của mình.'},
+  {g:11,n:2,c:'11.A1.2',t:'Nâng cao năng lực cùng AI: Hỗ trợ vs Thay thế',tab:0,r:'Trung bình',
+   sc:'Trong bệnh viện, AI phân tích ảnh chụp X-quang phổi trong 3 giây và khoanh vùng điểm bất thường. Bác sĩ xem vùng khoanh đó, khám lâm sàng và ký kết luận. Phân tích ranh giới Hỗ trợ vs Thay thế.',
+   gv:'Dẫn câu hỏi khởi động: "Nếu AI làm tốt nhiều việc, em có cần học không?". Trả lời: AI giúp người giỏi làm nhanh hơn, không thay thế tư duy gốc.',
+   ans:'**Ranh giới Hỗ trợ vs Thay thế (Lớp 11 – Tiết 2):**\n- **AI hỗ trợ:** Quét nhanh hàng nghìn điểm ảnh, phát hiện dấu hiệu nghi ngờ để giảm tải cho bác sĩ.\n- **Con người quyết định:** Bác sĩ tổng hợp tiền sử bệnh, xét nghiệm khác để chẩn đoán xác định và chịu trách nhiệm y khoa.'},
+  {g:11,n:3,c:'11.B1.1',t:'Tính bền vững, công bằng và quyền dữ liệu trong AI',tab:0,r:'Trung bình',
+   sc:'Một trợ lý ảo nhận diện giọng nói hoạt động rất tốt với giọng phổ thông nhưng thường xuyên nghe sai giọng địa phương miền Trung/Tây Nam Bộ. Vì sao và khắc phục thế nào?',
+   gv:'Thảo luận về tính công bằng (Fairness) và tính bền vững năng lượng khi huấn luyện các mô hình AI khổng lồ.',
+   ans:'**Tính công bằng trong AI (Lớp 11 – Tiết 3):**\n- **Nguyên nhân:** Bộ dữ liệu âm thanh huấn luyện thiếu mẫu giọng vùng miền.\n- **Giải pháp:** Thu thập bổ sung dữ liệu giọng nói đa dạng vùng miền (có sự đồng ý của người cung cấp) và kiểm thử riêng trên từng nhóm đối tượng.'},
+  {g:11,n:4,c:'11.B2.1',t:'Phân loại rủi ro và ma trận phòng tránh vi phạm AI',tab:3,r:'Cao',
+   sc:'Đánh giá mức độ rủi ro của việc học sinh dùng AI viết hộ toàn bộ bài luận dự thi học sinh giỏi bằng ma trận (Khả năng xảy ra × Mức độ hậu quả).',
+   gv:'Mở Tab 4 mục "Ma trận đánh giá Rủi ro AI" để học sinh chọn mức Khả năng = 3, Hậu quả = 3 và xem cảnh báo vùng Đỏ.',
+   ans:'**Phân tích bằng Ma trận Rủi ro (Lớp 11 – Tiết 4):**\n- **Khả năng xảy ra:** Cao (3/3) vì công cụ AI rất phổ biến.\n- **Mức độ hậu quả:** Nghiêm trọng (3/3) vì vi phạm quy chế thi, bị hủy kết quả và ảnh hưởng danh dự.\n- **Kết luận:** Rủi ro mức **CỰC CAO (9/9 điểm)** → Nghiêm cấm tuyệt đối hành vi gian lận.'},
+  {g:11,n:5,c:'11.C2.1-2',t:'Một số ứng dụng AI trong học tập',tab:0,r:'Thấp',
+   sc:'Thiết kế ý tưởng "Trợ lý ôn tập môn Toán" theo quy trình 4 bước: (1) Nhu cầu, (2) Tính năng, (3) Đầu vào – Đầu ra, (4) Quyền kiểm soát của học sinh.',
+   gv:'Phân tích AI hỗ trợ cả 3 giai đoạn học tập: Trước khi học (lập kế hoạch) – Trong khi học (giải thích) – Sau khi học (tạo thẻ ghi nhớ/luyện tập).',
+   ans:'**Thiết kế Trợ lý học tập môn Toán (Lớp 11 – Tiết 5):**\n1. *Nhu cầu:* HS hay sai bước biến đổi đại số nhưng không biết sai ở dòng nào.\n2. *Tính năng:* Chấm từng bước giải và gợi ý phương pháp chứ không đưa ngay đáp số.\n3. *Đầu vào – Đầu ra:* Nhận ảnh/text bài giải → Trả về dòng bị sai + câu hỏi gợi mở.\n4. *Kiểm soát:* HS tự sửa bài và quyết định lúc nào mới xem lời giải hoàn chỉnh.'},
+  {g:11,n:6,c:'11.C3.1',t:'Kỹ thuật Prompt nâng cao: Ràng buộc định dạng & Chia nhỏ nhiệm vụ',tab:0,r:'Thấp',
+   sc:'Hãy dùng kỹ thuật Ràng buộc định dạng: So sánh "AI tạo sinh" và "AI phân loại" dưới dạng bảng 3 cột, đúng 4 tiêu chí, mỗi ô không quá 15 từ.',
+   gv:'Cho HS bấm các nút "Chain-of-thought" và "Chia nhỏ nhiệm vụ" ở cột trái để thấy cách điều khiển AI làm việc có kỷ luật.',
+   ans:'**Kết quả áp dụng Ràng buộc định dạng (Lớp 11 – Tiết 6):**\n| Tiêu chí | AI Phân loại | AI Tạo sinh |\n| :--- | :--- | :--- |\n| **Mục đích** | Gán nhãn dữ liệu vào nhóm có sẵn | Tạo nội dung mới (chữ, ảnh, âm thanh) |\n| **Đầu ra** | Nhãn rời rạc (Có/Không, loại A/B) | Văn bản dài, bức ảnh, đoạn mã |\n| **Ví dụ** | Lọc thư rác, nhận diện khuôn mặt | ChatGPT, DALL-E, Suno |\n| **Rủi ro chính** | Phân loại nhầm (FP/FN) | Bịa thông tin sai (Hallucination) |'},
+  {g:11,n:7,c:'11.C4.1',t:'Khám phá công nghệ NLP, Thị giác máy tính và Cảm biến',tab:1,r:'Thấp',
+   sc:'Khi em dùng camera điện thoại dịch một biển báo tiếng Anh sang tiếng Việt trên Google Dịch, những công nghệ AI nào đã phối hợp với nhau?',
+   gv:'Mở Tab 2 (xem tách Token & Vector Embedding) và Tab 3 (xem giả lập Cảm biến) để minh họa trực quan.',
+   ans:'**Sự phối hợp công nghệ AI (Lớp 11 – Tiết 7):**\n1. **Thị giác máy tính (Computer Vision & OCR):** Camera nhận diện vùng chữ trên biển báo và chuyển hình ảnh thành văn bản tiếng Anh.\n2. **Xử lý ngôn ngữ tự nhiên (NLP):** Tách token, hiểu ngữ cảnh câu tiếng Anh và dịch sang tiếng Việt tự nhiên.\n3. **Hiển thị tăng cường (AR):** Chèn chữ tiếng Việt đè lên đúng vị trí biển báo trên màn hình.'},
+  {g:11,n:8,c:'11.C5.1',t:'Khái niệm và cơ chế học của Mạng nơ-ron nhân tạo (ANN)',tab:1,r:'Thấp',
+   sc:'Giải thích cơ chế Mạng nơ-ron nhân tạo (ANN) học cách nhận diện chữ số viết tay thông qua 3 lớp: Lớp vào, Lớp ẩn và Lớp ra.',
+   gv:'Mở Tab 2 mục "Mạng Nơ-ron Nhân tạo (ANN 2-3-1)" và bấm nút "Lan truyền ngược ×60" để cả lớp thấy chỉ số Sai số (Loss) giảm dần.',
+   ans:'**Cơ chế học của Mạng nơ-ron nhân tạo (Lớp 11 – Tiết 8):**\n- **Lớp vào (Input):** Nhận giá trị độ sáng của từng điểm ảnh.\n- **Lớp ẩn (Hidden):** Trích xuất các đặc trưng (nét thẳng, nét cong, vòng tròn) thông qua các **trọng số (weights)**.\n- **Quá trình học:** Ban đầu mạng đoán sai → thuật toán **Lan truyền ngược (Backpropagation)** tính toán sai số và điều chỉnh lại các trọng số cho đến khi đoán đúng.'},
+  {g:11,n:9,c:'11.C5.2',t:'Thuật toán học máy: Phân lớp (KNN) và Phân cụm (K-means)',tab:1,r:'Thấp',
+   sc:'So sánh cách Shopee tự động chia khách hàng thành 3 nhóm hành vi mua sắm (K-means) với cách hệ thống đoán một khách hàng mới thuộc nhóm nào (KNN).',
+   gv:'Mở Tab 2 mục "Phân cụm K-means & Phân lớp KNN", bấm "Bước K-means" rồi click chuột lên vùng trống để minh họa KNN.',
+   ans:'**So sánh K-means và KNN (Lớp 11 – Tiết 9):**\n- **K-means (Phân cụm – Học không giám sát):** Dữ liệu chưa có nhãn; thuật toán tự gom các điểm gần nhau quanh K tâm cụm.\n- **KNN (Phân lớp – Học có giám sát):** Dữ liệu đã có nhãn; khi có điểm mới, thuật toán tìm K láng giềng gần nhất và bỏ phiếu theo đa số.'},
+  {g:11,n:10,c:'11.D1.1',t:'Thiết kế tổng thể hệ thống AI: Luồng dữ liệu & Luồng điều khiển',tab:2,r:'Trung bình',
+   sc:'Phân biệt "Luồng dữ liệu" và "Luồng điều khiển" trong hệ thống phân loại rác tự động bằng camera đặt tại sân trường.',
+   gv:'Mở Tab 3, kéo thanh "Ngưỡng tin cậy" lên 0.90 để cho HS thấy luồng điều khiển chuyển hướng sang "Chờ con người duyệt".',
+   ans:'**Luồng dữ liệu vs Luồng điều khiển (Lớp 11 – Tiết 10):**\n- **Luồng dữ liệu (Data Flow):** Ảnh chụp rác → Tiền xử lý (cắt, giảm kích thước) → Mô hình AI nhận diện → Nhãn loại rác (Nhựa/Giấy).\n- **Luồng điều khiển (Control Flow):** Kiểm tra *Độ tin cậy ≥ 0.80?* Nếu Đúng → mở nắp thùng rác tương ứng; Nếu Sai → bật đèn báo hiệu để nhân viên/học sinh phân loại thủ công.'},
+  {g:11,n:11,c:'11.D2.1',t:'Cơ chế vận hành công nghệ và điểm nghẽn (Bottleneck)',tab:2,r:'Trung bình',
+   sc:'Trong hệ thống điểm danh khuôn mặt buổi sáng: chụp ảnh mất 20ms, tiền xử lý mất 30ms, mô hình nhận diện mất 850ms, lưu sổ mất 10ms. Đâu là điểm nghẽn và tối ưu cách nào?',
+   gv:'Quan sát ô màu đỏ trong sơ đồ 6 bước ở Tab 3 để HS nhận diện ngay khối chiếm nhiều thời gian nhất.',
+   ans:'**Phân tích Điểm nghẽn – Bottleneck (Lớp 11 – Tiết 11):**\n- **Điểm nghẽn:** Khối **Mô hình AI (850ms)** chiếm hơn 93% tổng thời gian xử lý, dễ gây ùn tắc cổng trường.\n- **Giải pháp tối ưu:** Dùng mô hình gọn nhẹ hơn (MobileNet/Edge AI), nén mô hình (lượng tử hóa INT8) hoặc xử lý song song nhiều khung hình.'},
+  {g:11,n:12,c:'11.TH',t:'Báo cáo hồ sơ thiết kế hệ thống AI và đánh giá tổng kết',tab:4,r:'Thấp',
+   sc:'Hoàn thiện Hồ sơ thiết kế hệ thống AI (kiến trúc, luồng dữ liệu, điểm kiểm soát, đánh giá rủi ro) và xuất Bản khai báo minh bạch.',
+   gv:'Tổng kết chương trình Lớp 11 ("Hiểu nguyên lý"), chuẩn bị bước sang Lớp 12 ("Làm chủ và kiến tạo").',
+   ans:'**Tổng kết Hồ sơ thiết kế Lớp 11 (Tiết 12):**\nMột hệ thống AI tốt không chỉ có mô hình chính xác mà phải có: **Kiến trúc rõ ràng – Luồng điều khiển an toàn – Điểm nghẽn được tối ưu – Con người giữ quyền kiểm soát**.'},
+
+  // LỚP 12
+  {g:12,n:1,c:'12.A1.1',t:'Quyền kiểm soát của con người trong vòng đời AI 6 giai đoạn',tab:4,r:'Cao',
+   sc:'Phân tích quyền quyết định và giám sát của con người trong suốt 6 giai đoạn vòng đời của một hệ thống Chatbot tuyển sinh đại học.',
+   gv:'Mở Tab 5 mục "Vòng đời AI 6 giai đoạn" để đối chiếu từng giai đoạn từ Xác định vấn đề đến Giám sát/Thu hồi.',
+   ans:'**Kiểm soát vòng đời AI 6 giai đoạn (Lớp 12 – Tiết 1):**\n1. *Mục tiêu:* Hội đồng tuyển sinh phê duyệt phạm vi tư vấn.\n2. *Dữ liệu:* Chỉ nạp đề án tuyển sinh chính thức.\n3. *Thiết kế:* Kỹ sư thiết lập rào chắn chống trả lời ngoài phạm vi.\n4. *Kiểm thử:* Thử nghiệm 500 câu hỏi bẫy trước khi công bố.\n5. *Triển khai:* Ghi rõ nhãn "Trợ lý AI hỗ trợ".\n6. *Giám sát:* Theo dõi nhật ký, ngắt hệ thống ngay nếu phát hiện tư vấn sai quy chế.'},
+  {g:12,n:2,c:'12.A2.1',t:'Mức độ tham gia của AI và Trách nhiệm giải trình',tab:0,r:'Cao',
+   sc:'Phân biệt 3 mức độ tự chủ của AI: (1) AI gợi ý, (2) AI quyết định có con người giám sát, (3) AI tự động hoàn toàn. Vì sao y tế và xét xử không được dùng mức 3?',
+   gv:'Thảo luận về khái niệm "Trách nhiệm giải trình" (Accountability): phải giải thích được lý do quyết định và có chủ thể chịu trách nhiệm.',
+   ans:'**Mức độ tham gia & Trách nhiệm giải trình (Lớp 12 – Tiết 2):**\n- Trong các lĩnh vực ảnh hưởng trực tiếp đến quyền con người, sức khỏe, pháp lý, **bắt buộc phải giữ con người trong vòng lặp (Human-in-the-loop)**.\n- Tổ chức vận hành phải có khả năng giải trình: AI dựa trên dữ liệu và tiêu chí nào để đưa ra gợi ý đó.'},
+  {g:12,n:3,c:'12.A2.2',t:'Thực hiện trách nhiệm giải trình & Đối chiếu Luật Trí tuệ nhân tạo 2025',tab:4,r:'Cao',
+   sc:'Một phần mềm AI chấm thi tự động bị lỗi thuật toán khiến 50 thí sinh bị chấm thấp hơn thực tế. Theo nguyên tắc trách nhiệm giải trình và khung pháp lý về AI, các bên liên quan phải xử lý thế nào?',
+   gv:'Nhấn mạnh nguyên tắc: Công nghệ không thể đứng ra chịu phạt; nhà cung cấp và đơn vị tổ chức thi phải chịu trách nhiệm liên đới.',
+   ans:'**Xử lý sự cố & Trách nhiệm giải trình (Lớp 12 – Tiết 3):**\n1. **Tạm dừng & Khoanh vùng:** Ngừng công bố kết quả tự động, rà soát toàn bộ bài thi bị ảnh hưởng.\n2. **Công khai minh bạch:** Thông báo rõ nguyên nhân lỗi kỹ thuật cho thí sinh.\n3. **Khắc phục & Bồi hoàn:** Tổ chức chấm phúc khảo thủ công bởi hội đồng giám khảo và chịu trách nhiệm pháp lý theo quy định.'},
+  {g:12,n:4,c:'12.B1.1',t:'Nguyên tắc đạo đức khi thiết kế sản phẩm AI',tab:4,r:'Trung bình',
+   sc:'Nhóm em thiết kế ứng dụng AI hỗ trợ học sinh ôn thi THPT. Hãy áp dụng 6 nguyên tắc đạo đức (Lấy con người làm trung tâm, Công bằng, Minh bạch, An toàn, Quyền riêng tư, Trách nhiệm) vào sản phẩm này.',
+   gv:'Mở Tab 5 mục "6 Nguyên tắc Đạo đức" để HS tự kiểm tra sản phẩm dự án của nhóm mình.',
+   ans:'**Áp dụng 6 nguyên tắc đạo đức (Lớp 12 – Tiết 4):**\n- *Lấy con người làm trung tâm:* Gợi ý tư duy thay vì giải hộ.\n- *Minh bạch:* Ghi rõ nguồn kiến thức từ SGK và cảnh báo AI có thể sai.\n- *Quyền riêng tư:* Không thu thập số điện thoại hay bảng điểm cá nhân khi không cần thiết.'},
+  {g:12,n:5,c:'12.B2.1',t:'Trách nhiệm công dân số và ứng xử trước Deepfake',tab:0,r:'Cao',
+   sc:'Một đoạn video lan truyền trong nhóm chat lớp cho thấy bạn A có lời lẽ xúc phạm bạn B, nhưng khẩu hình miệng và ánh sáng vùng cổ hơi giật bất thường. Là công dân số có trách nhiệm, em ứng xử thế nào?',
+   gv:'Rèn kỹ năng nhận diện dấu hiệu Deepfake và quy tắc 3 KHÔNG: Không chia sẻ vội – Không bình luận công kích – Báo cáo nguồn xấu.',
+   ans:'**Ứng xử của công dân số trước nghi vấn Deepfake (Lớp 12 – Tiết 5):**\n1. **Dừng lại & Kiểm chứng:** Quan sát dấu hiệu bất thường (nháy mắt, viền mặt, âm thanh) và xác minh trực tiếp với người trong cuộc.\n2. **Không lan truyền:** Tuyệt đối không chia sẻ tiếp để tránh tiếp tay cho tin giả và vi phạm pháp luật.\n3. **Báo cáo & Hỗ trợ:** Báo cáo vi phạm trên nền tảng và thông báo cho giáo viên chủ nhiệm/gia đình để bảo vệ bạn.'},
+  {g:12,n:6,c:'12.B3.1',t:'Quản trị rủi ro 5 yếu tố và hệ sinh thái trách nhiệm',tab:3,r:'Cao',
+   sc:'Một ngân hàng dùng AI chấm điểm tín dụng để duyệt hồ sơ vay vốn. Hãy phân tích 5 yếu tố rủi ro (Dữ liệu, Thuật toán, Vận hành, Bảo mật, Pháp lý) và trách nhiệm của từng bên.',
+   gv:'Mở Tab 4 để HS thấy mối liên hệ giữa rủi ro kỹ thuật và trách nhiệm của Nhà phát triển – Đơn vị vận hành – Người dùng.',
+   ans:'**Quản trị rủi ro 5 yếu tố (Lớp 12 – Tiết 6):**\n- *Dữ liệu & Thuật toán:* Tránh thiên vị vùng miền, giới tính khi chấm điểm.\n- *Bảo mật:* Chống tấn công đánh cắp dữ liệu tài chính khách hàng.\n- *Hệ sinh thái trách nhiệm:* Nhà phát triển chịu trách nhiệm về độ an toàn mô hình; Ngân hàng chịu trách nhiệm giải trình lý do từ chối khoản vay.'},
+  {g:12,n:7,c:'12.C2.1',t:'Lựa chọn ý tưởng giải pháp AI phục vụ học tập và xã hội',tab:0,r:'Thấp',
+   sc:'Nhóm dự án lớp 12 đang phân vân giữa 2 ý tưởng:\n- Ý tưởng A: Hệ thống gợi ý lộ trình ôn tập môn Tin học theo điểm yếu của từng bạn.\n- Ý tưởng B: Ứng dụng tự động kê đơn thuốc chữa bệnh tại nhà.\nHãy đánh giá tính khả thi và an toàn để chọn.',
+   gv:'Hướng dẫn HS tiêu chí chọn dự án: Giải quyết nhu cầu thực – Dữ liệu khả thi – An toàn rủi ro thấp – Phù hợp năng lực THPT.',
+   ans:'**Đánh giá & Lựa chọn ý tưởng (Lớp 12 – Tiết 7):**\n- **Chọn Ý tưởng A:** Phù hợp năng lực học sinh THPT, dữ liệu bài tập dễ thu thập và mức độ rủi ro thấp.\n- **Loại Ý tưởng B:** Rủi ro y tế cực kỳ nghiêm trọng; kê đơn thuốc sai có thể nguy hiểm đến tính mạng và vi phạm pháp luật.'},
+  {g:12,n:8,c:'12.C3.1',t:'Khảo sát công cụ phát triển AI: Teachable Machine, ML5.js, TensorFlow.js, MIT App Inventor',tab:3,r:'Thấp',
+   sc:'Nhóm em muốn làm dự án "Phân loại rác thải nhựa – giấy – kim loại" chạy trên trình duyệt web bằng webcam laptop trong 2 tuần, cả nhóm chưa rành lập trình sâu. Nên chọn công cụ nào trong 4 công cụ?',
+   gv:'Mở Tab 4 bảng "4 Công cụ làm dự án AI THPT" để học sinh so sánh ưu nhược điểm từng nền tảng.',
+   ans:'**Lựa chọn công cụ phát triển (Lớp 12 – Tiết 8):**\n- **Lựa chọn tối ưu:** **Teachable Machine** (huấn luyện mô hình nhận diện ảnh không cần code chỉ trong vài phút), sau đó xuất link nhúng vào web bằng **ML5.js**.\n- **Lý do:** Nhanh, miễn phí, trực quan, đúng thời hạn 2 tuần và phù hợp trình độ THPT.'},
+  {g:12,n:9,c:'12.C4.1',t:'Phương pháp kiểm thử, đánh giá hiệu quả & Ma trận nhầm lẫn',tab:3,r:'Trung bình',
+   sc:'Mô hình nhận diện sâu bệnh đạt Accuracy 99% trên tập dữ liệu huấn luyện, nhưng khi chạy thử trên tập kiểm thử (Test set) mới chỉ đạt 68%. Mô hình đang gặp hiện tượng gì và xử lý thế nào?',
+   gv:'Mở Tab 4 mục "Ma trận nhầm lẫn", thử thay đổi các chỉ số TP, FN, FP, TN để HS hiểu rõ Accuracy, Precision, Recall và F1-score.',
+   ans:'**Chẩn đoán hiện tượng Overfitting (Lớp 12 – Tiết 9):**\n- Mô hình bị **Quá khớp (Overfitting)** — học thuộc lòng dữ liệu cũ nên kém khả năng tổng quát hóa trên dữ liệu mới.\n- **Cách xử lý:** Tăng cường đa dạng dữ liệu (Data Augmentation), giảm độ phức tạp mô hình và chia tách nghiêm ngặt tập Huấn luyện (Train) – Kiểm thử (Test).'},
+  {g:12,n:10,c:'12.D1.1',t:'Lựa chọn phương án thiết kế và phân tích Đánh đổi (Trade-off)',tab:3,r:'Trung bình',
+   sc:'Hệ thống cảnh báo ngủ gật cho tài xế xe đường dài có 2 phương án:\n- Phương án 1 (Cloud): Độ chính xác 96%, nhưng cần 4G và trễ 2.2 giây.\n- Phương án 2 (Edge trên thiết bị): Độ chính xác 91%, không cần mạng, phản hồi 0.08 giây.\nEm chọn phương án nào?',
+   gv:'Mở Tab 4 bảng "Đánh đổi: Edge vs Cloud vs Hybrid" để phân tích bài toán an toàn thời gian thực.',
+   ans:'**Phân tích Đánh đổi – Trade-off (Lớp 12 – Tiết 10):**\n- **Chọn Phương án 2 (Edge AI):** Xe chạy tốc độ cao (80 km/h), trễ 2.2 giây nghĩa là xe đã lao đi gần 50 mét trong mù quáng, chưa kể vùng đồi núi mất sóng 4G.\n- **Bài học:** Trong hệ thống thời gian thực, **độ trễ thấp và hoạt động ngoại tuyến** được ưu tiên hơn vài phần trăm độ chính xác.'},
+  {g:12,n:11,c:'12.D2.1',t:'Mô phỏng phân vai hợp tác trong dự án phát triển AI',tab:4,r:'Thấp',
+   sc:'Lập kế hoạch 4 tuần và phân công 5 vai trò (Trưởng nhóm, Phụ trách Dữ liệu, Kỹ thuật Mô hình, Kiểm thử & Đạo đức, Thiết kế & Thuyết trình) cho dự án AI của lớp.',
+   gv:'Nhấn mạnh làm dự án AI không chỉ cần người giỏi code mà rất cần người làm dữ liệu sạch và người kiểm thử đạo đức/rủi ro.',
+   ans:'**Phân vai hợp tác dự án AI (Lớp 12 – Tiết 11):**\n- *Tuần 1:* Chốt vấn đề, thu thập và làm sạch dữ liệu.\n- *Tuần 2:* Huấn luyện mô hình phiên bản đầu tiên.\n- *Tuần 3:* Kiểm thử chéo (tìm lỗi sai, thiên vị), tối ưu giao diện.\n- *Tuần 4:* Hoàn thiện báo cáo 7 phần và Bản khai báo minh bạch AI.'},
+  {g:12,n:12,c:'12.TH',t:'Báo cáo dự án AI, Bản khai báo minh bạch & Định hướng nghề nghiệp',tab:4,r:'Thấp',
+   sc:'Hoàn thiện cấu trúc Báo cáo dự án AI 7 phần kèm Bản khai báo minh bạch AI, và xác định các nhóm nghề nghiệp tương lai gắn với AI.',
+   gv:'Mở Tab 5 để cả lớp hoàn thiện Bản khai báo minh bạch AI chính thức cho sản phẩm tổng kết cuối khóa THPT.',
+   ans:'**Tổng kết 36 tiết & Định hướng nghề nghiệp (Lớp 12 – Tiết 12):**\n- **Nhóm nghề kỹ thuật:** Kỹ sư AI/ML, Kỹ sư Dữ liệu, Chuyên gia An toàn AI.\n- **Nhóm nghề ứng dụng liên ngành:** Bác sĩ, Giáo viên, Luật sư, Nhà thiết kế biết làm chủ công cụ AI.\n- **Chìa khóa thành công:** Tư duy phản biện, đạo đức số và năng lực học tập suốt đời.'}
+];
+
+const TAB_NAMES = [
+  '1. Kết quả & Kiểm chứng',
+  '2. Giải phẫu Kỹ thuật (NLP/ANN/ML)',
+  '3. Luồng & Điểm nghẽn',
+  '4. Đánh giá, Rủi ro & Trade-off',
+  '5. Vòng đời & Khai báo AI'
+];
+
+const PRESETS = [
+  ['🎯 Luyện Prompt (L10)', 0],
+  ['🔬 Giải phẫu Thuật toán (L11)', 1],
+  ['⚙️ Luồng & Bottleneck (L11)', 2],
+  ['⚖️ Chỉ số & Trade-off (L12)', 3],
+  ['📄 Khai báo Dự án (L12)', 4]
+];
+
+const LIFE_STEPS = [
+  '1. Xác định mục tiêu & vấn đề (Con người phê duyệt)',
+  '2. Thu thập & làm sạch dữ liệu (Kiểm tra quyền riêng tư)',
+  '3. Thiết kế & huấn luyện mô hình (Giám sát thiên vị)',
+  '4. Kiểm thử & đánh giá độc lập (Đo lường sai số)',
+  '5. Triển khai thực tế (Gắn nhãn minh bạch "Có AI")',
+  '6. Giám sát, xử lý sự cố & thu hồi khi cần'
+];
+
+const ETHICS_LIST = [
+  '1. Lấy con người làm trung tâm (AI hỗ trợ, không thay thế)',
+  '2. Công bằng & Không phân biệt đối xử (Kiểm soát thiên vị)',
+  '3. Minh bạch & Giải thích được (Rõ cơ chế hoạt động)',
+  '4. An toàn & Bảo mật (Có nút dừng khẩn cấp)',
+  '5. Tôn trọng quyền riêng tư (Không lộ dữ liệu nhạy cảm)',
+  '6. Trách nhiệm giải trình (Con người chịu trách nhiệm cuối)'
+];
+
+const SAMPLES = {
+  'Rác nhựa': '♻️',
+  'Biển báo giao thông': '🛑',
+  'Ảnh chụp X-quang': '🩻'
 };
-/* Quy ước đường dẫn (tất cả nằm phẳng trong thư mục bai): slide-10.1.html, giao-an-10.1.html, phieu-10.1.html ... */
-const P={bai:i=>{const[g,t]=i.split("-");return `bai/giao-an-${g}.${+t}.html`},slide:i=>{const[g,t]=i.split("-");return `bai/slide-${g}.${+t}.html`},phieu:i=>{const[g,t]=i.split("-");return `bai/phieu-${g}.${+t}.html`},lab:i=>(C.labBase||"lab/")+i+"/"};
-const L={bai:"Kế hoạch bài dạy",slide:"Trình chiếu đầy đủ",phieu:"Phiếu học tập"};
-/* ================================== */
-const D=[{"g":10,"t":1,"cd":"Kiểm soát con người và Quản trị rủi ro AI","ten":"Vai trò của con người trong hệ thống AI","ma":["10.A1.1"],"y":"Xác định vai trò của con người trong việc sử dụng, vận hành, tùy chỉnh một hệ thống AI cụ thể.","h":"Phân tích quy trình của một hệ thống số quen thuộc (chấm trắc nghiệm, gợi ý video); lập sơ đồ luồng phối hợp giữa con người và thuật toán.","s":"Sơ đồ phân vai Người – Máy; Phiếu phân tích vai trò chủ thể của con người.","lab":"Người trong vòng lặp"},{"g":10,"t":2,"cd":"Kiểm soát con người và Quản trị rủi ro AI","ten":"Sự cần thiết con người kiểm soát AI","ma":["10.A1.2"],"y":"Giải thích lý do con người cần kiểm soát AI dựa trên các giá trị an toàn, công bằng và quyền con người.","h":"Thảo luận ca nghiên cứu về các sự cố khi buông lỏng kiểm soát AI; tranh luận: 'Vì sao AI chỉ có vai trò tham mưu mà không có quyền phán quyết cuối cùng?'.","s":"Phiếu tổng hợp lý do con người kiểm soát AI; Bảng khuyến nghị ranh giới an toàn.","lab":"Khi AI phán quyết một mình"},{"g":10,"t":3,"cd":"Kiểm soát con người và Quản trị rủi ro AI","ten":"Nhận diện rủi ro của sản phẩm AI","ma":["10.A2.1"],"y":"Nhận biết một số rủi ro đối với cá nhân và xã hội mà sản phẩm AI có thể mang lại.","h":"Hoạt động nhóm nhận diện các rủi ro thực tế: rò rỉ dữ liệu cá nhân, lệ thuộc tư duy và giảm khả năng sáng tạo…","s":"Bảng phân loại rủi ro công nghệ AI đối với cá nhân và học đường.","lab":"Bản đồ rủi ro AI"},{"g":10,"t":4,"cd":"Pháp luật số và Đạo đức trong sáng tạo AI","ten":"Quy định pháp luật bảo vệ người dùng số","ma":["10.A3.1"],"y":"Kể tên, tìm hiểu các quy định, luật bảo vệ người dùng: Luật An ninh mạng, Luật Bảo vệ dữ liệu cá nhân, Luật Dữ liệu.","h":"Đóng vai tuyên truyền viên pháp luật; tra cứu tóm tắt các điều khoản cơ bản bảo vệ quyền riêng tư và dữ liệu cá nhân của công dân số.","s":"Infographic / Tờ gấp tóm tắt các quy định pháp luật số bảo vệ người dùng.","lab":"Luật nào bảo vệ tôi?"},{"g":10,"t":5,"cd":"Pháp luật số và Đạo đức trong sáng tạo AI","ten":"Nhận diện hành vi và sự cố vi phạm pháp luật","ma":["10.B2.1"],"y":"Nêu ví dụ về hành vi dùng AI hoặc sự cố liên quan đến AI vi phạm nội quy nhà trường hoặc pháp luật.","h":"Xử lý 'Hộp tình huống': Phân tích các trường hợp dùng AI làm giả ảnh/giọng nói (Deepfake) trêu chọc bạn bè, gian lận kiểm tra hoặc chia sẻ thông tin mật.","s":"Phiếu phân tích tình huống vi phạm & giải pháp xử lý theo nội quy học đường.","lab":"Hộp tình huống"},{"g":10,"t":6,"cd":"Pháp luật số và Đạo đức trong sáng tạo AI","ten":"Đạo đức trong vận hành và sáng tạo AI","ma":["10.B3.1"],"y":"Trình bày ví dụ về vấn đề đạo đức phát sinh: thiên vị dữ liệu (bias), vi phạm quyền riêng tư, thiếu minh bạch.","h":"Tranh biện học đường: 'Liệu AI có hoàn toàn vô tư, công bằng?'; phân tích ca nghiên cứu về thuật toán tuyển dụng/chấm điểm bị định kiến.","s":"Bản đồ tư duy phân tích các vấn đề đạo đức AI; Biên bản kết quả tranh biện.","lab":"Thuật toán tuyển dụng thiên vị"},{"g":10,"t":7,"cd":"Thực hành ứng dụng AI và Kỹ thuật Prompt","ten":"Khảo sát ứng dụng AI trong thực tế và học tập","ma":["10.C2.1","10.C2.2","10.C2.3"],"y":"Xác định vấn đề thực tế ứng dụng AI (nông nghiệp, dịch vụ,...); phân loại công cụ; ứng dụng hỗ trợ tự học.","h":"Khảo sát các giải pháp AI gần gũi ở Việt Nam; thực hành trải nghiệm và phân loại công cụ AI hỗ trợ việc học theo môn học.","s":"Bảng danh mục phân loại công cụ AI hỗ trợ học tập (môn học, tính năng, điểm hạn chế).","lab":"Chợ ứng dụng AI Việt Nam"},{"g":10,"t":8,"cd":"Thực hành ứng dụng AI và Kỹ thuật Prompt","ten":"Kỹ thuật đặt câu lệnh (Prompt) hiệu quả","ma":["10.C3.1","10.C3.2"],"y":"Nắm rõ yêu cầu cấu trúc một Prompt chuẩn (ngữ cảnh, vai trò, yêu cầu, định dạng); thực hành đặt Prompt.","h":"Thực hành trên máy: Sửa prompt sơ sài thành prompt có cấu trúc 4 thành tố; thử nghiệm 2–3 phiên bản và kiểm chứng thông tin đối chiếu với SGK.","s":"Phiếu thiết kế Prompt chuẩn cấu trúc; Nhật ký thực nghiệm và kiểm chứng kết quả.","lab":"Prompt Lab (phát lại)"},{"g":10,"t":9,"cd":"Thực hành ứng dụng AI và Kỹ thuật Prompt","ten":"Một số công nghệ trong AI","ma":["10.C3.3"],"y":"Phân biệt được AI tạo sinh với các hệ thống AI phân loại, dự đoán qua ví dụ cụ thể.","h":"Thử nghiệm ghép cặp tình huống: Đưa bài toán nhận diện biển số/lọc thư rác (phân loại) đối chiếu với bài toán sinh ý tưởng/tóm tắt tài liệu (tạo sinh).","s":"Bảng ma trận so sánh bản chất và ứng dụng giữa AI tạo sinh và AI phân loại.","lab":"Phân loại hay tạo sinh?"},{"g":10,"t":10,"cd":"Chất lượng dữ liệu và Cấu trúc hệ thống AI","ten":"Tầm quan trọng của chất lượng dữ liệu huấn luyện","ma":["10.C4.1"],"y":"Phân tích sự ảnh hưởng của tính chuẩn xác, đầy đủ và công bằng của dữ liệu đến chất lượng đầu ra của AI.","h":"Quan sát bộ dữ liệu mẫu bị thiếu hụt nhóm hoặc gắn nhãn sai lệch; chỉ ra hiện tượng 'Dữ liệu rác tạo kết quả rác' và đề xuất cách làm sạch dữ liệu.","s":"Báo cáo đánh giá chất lượng bộ dữ liệu mẫu; Phiếu ghi nhận lỗi nhãn dữ liệu.","lab":"Dữ liệu rác, kết quả rác"},{"g":10,"t":11,"cd":"Chất lượng dữ liệu và Cấu trúc hệ thống AI","ten":"Cấu trúc cơ bản và Vấn đề phát sinh của hệ thống AI","ma":["10.D1.1","10.D2.1","10.D2.2"],"y":"Xác định mục tiêu hệ thống; mô tả 5 thành phần (dữ liệu, thuật toán, mô hình, đầu ra, phản hồi); lỗi vận hành.","h":"Nhóm học sinh xây dựng sơ đồ luồng thông tin 5 thành phần cho một ý tưởng AI giải quyết bài toán thực tế; dự báo một số lỗi vận hành.","s":"Sơ đồ kiến trúc 5 thành phần của hệ thống AI; Bản mô tả vấn đề phát sinh và hướng khắc phục.","lab":"Lắp ráp hệ thống AI 5 thành phần"},{"g":10,"t":12,"cd":"Chất lượng dữ liệu và Cấu trúc hệ thống AI","ten":"Báo cáo ý tưởng hệ thống AI và Đánh giá tổng kết","ma":["Tổng hợp"],"y":"Trình bày giải pháp ý tưởng; cam kết sử dụng AI minh bạch, có khai báo nguồn và trách nhiệm giải trình.","h":"Thuyết trình poster đồ án ý tưởng AI của nhóm (kèm Bản khai báo sử dụng AI); thực hiện đánh giá chéo đồng đẳng theo rubric an toàn, đạo đức.","s":"Hồ sơ ý tưởng dự án AI hoàn chỉnh; Phiếu đánh giá.","lab":"Poster dự án và khai báo AI"},{"g":11,"t":1,"cd":"Sử dụng an toàn, bền vững và Quyền dữ liệu","ten":"Quy trình sử dụng sản phẩm AI an toàn","ma":["11.A1.1"],"y":"Xây dựng quy trình chuẩn mực khi sử dụng một công cụ AI cụ thể (xác định mục tiêu -> chọn lọc dữ liệu -> kiểm chứng).","h":"Nhóm chọn một công cụ AI cụ thể; thiết kế lưu đồ các bước an toàn theo 3 pha: Trước khi dùng (chuẩn bị dữ liệu) – Trong khi dùng (tương tác) – Sau khi dùng (kiểm chứng).","s":"Lưu đồ / Sơ đồ quy trình sử dụng AI an toàn; Bảng tiêu chí tự kiểm soát 3 pha.","lab":"Dựng quy trình 3 pha"},{"g":11,"t":2,"cd":"Sử dụng an toàn, bền vững và Quyền dữ liệu","ten":"Nâng cao năng lực cùng AI","ma":["11.A1.2"],"y":"Phân tích trường hợp thực tế: AI giúp nâng cao năng suất nhưng con người phải giữ quyền kiểm soát quyết định.","h":"Nghiên cứu tình huống đa ngành (bác sĩ đọc chẩn đoán hình ảnh, kỹ sư phần mềm tạo mã nguồn); xác định phần việc AI hỗ trợ tăng tốc và phần con người phải trực tiếp quyết định.","s":"Bảng ma trận phân vai Người – Máy; Bảng đối chiếu ranh giới 'Nâng cao năng lực vs Mất quyền kiểm soát'.","lab":"Nâng cao năng lực hay mất kiểm soát?"},{"g":11,"t":3,"cd":"Sử dụng an toàn, bền vững và Quyền dữ liệu","ten":"Tính bền vững, Công bằng và Quyền của người dùng dữ liệu","ma":["11.A2.1","11.A2.2","11.A3.1"],"y":"Nêu được ví dụ về một số ứng dụng AI có tác động tích cực và hiệu quả. Phân tích các yếu tố thể hiện tính bền vững (tiêu thụ năng lượng, môi trường), tính công bằng xã hội và các quyền cơ bản của người dùng dữ liệu (biết, đồng ý, xóa).","h":"Hoạt động nhóm nghiên cứu tình huống thực tế (ứng dụng AI trong nông nghiệp, y tế, giáo dục); thảo luận tiêu chí bền vững và công bằng; đọc tình huống/chính sách bảo mật rút gọn, xác định 3 quyền dữ liệu (biết, đồng ý, xóa).","s":"Phiếu thẩm định quyền dữ liệu cá nhân; Bài tham luận ngắn 'AI xanh và Công bằng xã hội'.","lab":"AI xanh và công bằng"},{"g":11,"t":4,"cd":"Quản trị rủi ro và Ứng dụng Prompt nâng cao","ten":"Phân loại rủi ro và phòng tránh vi phạm khi dùng AI","ma":["11.B2.1"],"y":"Nhận diện, phân loại các rủi ro dẫn đến vi phạm quy định nhà trường hoặc pháp luật (xâm phạm bản quyền, lộ bí mật).","h":"Thực hành thiết lập Ma trận rủi ro (độ nghiêm trọng × khả năng xảy ra) cho các trường hợp học sinh dùng AI trong học đường; đề xuất biện pháp phòng ngừa.","s":"Ma trận đánh giá rủi ro công nghệ AI kèm kế hoạch ứng phó sự cố.","lab":"Ma trận rủi ro học đường"},{"g":11,"t":5,"cd":"Quản trị rủi ro và Ứng dụng Prompt nâng cao","ten":"Một số ứng dụng AI trong học tập","ma":["11.C2.1","11.C2.2"],"y":"Trình bày cách AI hỗ trợ học tập và đề xuất ý tưởng về các tính năng AI mới phục vụ học đường.","h":"Hoạt động nhóm khảo sát các cách dùng AI hỗ trợ tự học; đóng vai nhóm thiết kế sản phẩm giáo dục (EdTech) phác thảo ý tưởng về một tính năng/công cụ \"Trợ lý học tập thông minh\" hỗ trợ một môn học cụ thể (mục tiêu, tính năng chính, luồng sử dụng).","s":"Bản mô tả tính năng sản phẩm; Sơ đồ luồng sử dụng của học sinh.","lab":"Thiết kế trợ lý học tập"},{"g":11,"t":6,"cd":"Quản trị rủi ro và Ứng dụng Prompt nâng cao","ten":"Kỹ thuật Prompt nâng cao","ma":["11.C3.1"],"y":"Làm chủ kỹ thuật prompt nâng cao: ràng buộc định dạng đầu ra và chia nhỏ bài toán phức hợp.","h":"Thực hành viết và cải tiến prompt nâng cao bằng cách quy định rõ định dạng đầu ra (bảng, danh sách, dàn ý, JSON…) và chia một nhiệm vụ phức hợp thành các nhiệm vụ nhỏ để AI xử lý lần lượt.","s":"Bộ prompt hoàn chỉnh và kết quả đầu ra do AI tạo ra để giải quyết một tình huống thực tế trong học tập.","lab":"Prompt nâng cao"},{"g":11,"t":7,"cd":"Công nghệ cốt lõi và Thuật toán AI","ten":"Khám phá công nghệ NLP, Thị giác máy tính và Cảm biến","ma":["11.C3.2"],"y":"Mô tả cách thức hoạt động cơ bản của công nghệ nhận diện giọng nói/văn bản (NLP), xử lý ảnh (Vision) và cảm biến.","h":"Trải nghiệm trực quan các công cụ demo AI trên web; vẽ sơ đồ phân rã công nghệ bóc tách 3 khối: Đầu vào cảm biến -> Khối xử lý -> Đầu ra nhận dạng.","s":"Bảng / Sơ đồ phân tích công nghệ AI cho 3 ứng dụng thực tế.","lab":"Đầu vào, xử lý, đầu ra"},{"g":11,"t":8,"cd":"Công nghệ cốt lõi và Thuật toán AI","ten":"Khái niệm và ứng dụng Mạng nơ-ron nhân tạo (ANN)","ma":["11.C5.1"],"y":"Nêu kiến thức căn bản về mạng nơ-ron nhân tạo (lớp đầu vào, lớp ẩn, lớp đầu ra) và các ứng dụng thực tế.","h":"Quan sát và tương tác trên nền tảng mô phỏng mạng nơ-ron (như TensorFlow Playground); ghi nhận cách mô hình điều chỉnh để phân tách dữ liệu.","s":"Phiếu ghi chép thực nghiệm tham số mạng nơ-ron; Sơ đồ cấu trúc 3 tầng của ANN.","lab":"Mạng nơ-ron nhìn từ bên trong"},{"g":11,"t":9,"cd":"Công nghệ cốt lõi và Thuật toán AI","ten":"Thuật toán học máy: Phân lớp và Phân cụm","ma":["11.C5.2"],"y":"Nêu được khái niệm và ứng dụng thực tiễn của thuật toán phân lớp (học có giám sát) và phân cụm (học không giám sát).","h":"Giải quyết tình huống minh họa: Phân biệt bản chất bài toán 'Gán nhãn' (lọc email rác, nhận diện bệnh cây trồng) và bài toán 'Tìm nhóm' (gợi ý sở thích, phân nhóm khách hàng).","s":"Bảng phân loại và so sánh bài toán Phân lớp vs Phân cụm kèm ví dụ thực tế.","lab":"Gán nhãn hay tìm nhóm?"},{"g":11,"t":10,"cd":"Thiết kế và Vận hành tổng thể hệ thống AI","ten":"Thiết kế tổng thể hệ thống AI","ma":["11.D1.1"],"y":"Trình bày cách thiết kế tổng thể một hệ thống AI; thể hiện mối liên hệ tương hỗ giữa mục tiêu, dữ liệu và mô hình.","h":"Làm việc nhóm: Thiết kế bản vẽ kiến trúc tổng thể cho một hệ thống AI phục vụ học đường hoặc cộng đồng (như hệ thống giám sát phân loại rác).","s":"Bản vẽ sơ đồ kiến trúc tổng thể hệ thống AI; Bản thuyết minh kỹ thuật luồng dữ liệu.","lab":"Bản vẽ kiến trúc hệ thống AI"},{"g":11,"t":11,"cd":"Thiết kế và Vận hành tổng thể hệ thống AI","ten":"Cơ chế vận hành công nghệ trong hệ thống AI","ma":["11.D2.1"],"y":"Trình bày cách thức vận hành của công nghệ trong hệ thống, cách các thành phần phối hợp để hoàn thành nhiệm vụ.","h":"Phân tích cơ chế phối hợp thời gian thực: Cảm biến thu thập -> Thuật toán xử lý -> Cơ cấu chấp hành điều khiển; xác định các điểm nghẽn (bottleneck).","s":"Sơ đồ luồng vận hành công nghệ thời gian thực của hệ thống.","lab":"Mô phỏng thời gian thực"},{"g":11,"t":12,"cd":"Thiết kế và Vận hành tổng thể hệ thống AI","ten":"Báo cáo hồ sơ thiết kế hệ thống AI và Đánh giá tổng kết","ma":["Tổng hợp"],"y":"Báo cáo hồ sơ thiết kế; giải trình quy trình an toàn, tính khả thi công nghệ và đạo đức dữ liệu.","h":"Thuyết trình bảo vệ hồ sơ thiết kế hệ thống; tiếp thu ý kiến phản biện từ giáo viên và nhóm bạn để hoàn thiện phiên bản cải tiến.","s":"Hồ sơ thiết kế kỹ thuật hoàn chỉnh (bản cải tiến); Phiếu đánh giá đồng đẳng.","lab":"Hồ sơ thiết kế và đánh giá đồng đẳng"},{"g":12,"t":1,"cd":"Kiểm soát con người và Trách nhiệm giải trình","ten":"Quyền kiểm soát của con người trong vòng đời AI","ma":["12.A1.1"],"y":"Phân tích hệ thống AI để bảo đảm con người có quyền kiểm soát và chịu trách nhiệm ở các bước quan trọng trong vòng đời.","h":"Lập sơ đồ toàn diện vòng đời AI (từ thu thập dữ liệu, huấn luyện, kiểm thử đến triển khai); đánh dấu các chốt chặn bắt buộc con người phê duyệt.","s":"Sơ đồ vòng đời AI có gắn nhãn điểm kiểm soát của con người.","lab":"Vòng đời AI và chốt chặn con người"},{"g":12,"t":2,"cd":"Kiểm soát con người và Trách nhiệm giải trình","ten":"Con người và AI trong quá trình ra quyết định","ma":["12.A1.2"],"y":"Phân tích vai trò của con người và AI trong các bước chính của quá trình ra quyết định.","h":"Nghiên cứu tình huống giả định (xét tuyển học bổng, sàng lọc y tế); đóng vai hội đồng chuyên môn phân định quyền tham mưu của AI và quyền quyết định tối hậu của con người.","s":"Bảng phân tích vai trò ra quyết định Người – AI.","lab":"Hội đồng xét học bổng"},{"g":12,"t":3,"cd":"Kiểm soát con người và Trách nhiệm giải trình","ten":"Thực hiện trách nhiệm giải trình","ma":["12.A1.3"],"y":"Kiểm tra trách nhiệm giải trình của con người đối với quyết định có AI hỗ trợ theo pháp luật và quy định hiện hành.","h":"Đánh giá một quy trình xử lý sự cố giả định theo câu hỏi 3 bên: 'Ai quyết định? Ai kiểm tra? Ai chịu trách nhiệm pháp lý?'.","s":"Phiếu kiểm tra trách nhiệm giải trình sự cố thuật toán.","lab":"Ai quyết định, ai kiểm tra, ai chịu trách nhiệm?"},{"g":12,"t":4,"cd":"Đạo đức thiết kế, Công dân số và Quản trị rủi ro","ten":"Nguyên tắc đạo đức khi thiết kế sản phẩm AI","ma":["12.A2.1"],"y":"Nắm vững 6 nguyên tắc cơ bản: An toàn, công bằng, minh bạch, quyền riêng tư, trách nhiệm, lợi ích xã hội.","h":"Vận dụng bộ 6 nguyên tắc để thẩm định, chấm điểm một sản phẩm AI thực tế hoặc một ý tưởng công nghệ của nhóm.","s":"Bảng Rubric thẩm định đạo đức thiết kế hệ thống AI.","lab":"Chấm đạo đức bằng 6 nguyên tắc"},{"g":12,"t":5,"cd":"Đạo đức thiết kế, Công dân số và Quản trị rủi ro","ten":"Trách nhiệm công dân trong xã hội có AI","ma":["12.A3.1"],"y":"Phân tích trách nhiệm công dân: dùng AI an toàn, trung thực, tôn trọng bản quyền, chống tin giả, bảo vệ dữ liệu.","h":"Tranh biện học đường về liêm chính học thuật và vấn nạn Deepfake; soạn thảo quy ước văn hóa công nghệ của nhóm.","s":"Bộ quy tắc ứng xử công dân số ngắn gọn của nhóm.","lab":"Công dân số trước Deepfake và tin giả"},{"g":12,"t":6,"cd":"Đạo đức thiết kế, Công dân số và Quản trị rủi ro","ten":"Đánh giá mức độ rủi ro và Trách nhiệm trong hệ sinh thái AI","ma":["12.B2.1","12.B3.1"],"y":"Xác định mức độ rủi ro dẫn đến vi phạm pháp luật; quyền, trách nhiệm của nhà phát triển, người dùng và vai trò cá nhân.","h":"Thiết lập ma trận rủi ro công nghệ; mô phỏng phiên họp hội đồng các bên liên quan (nhà trường, học sinh, nhà phát triển) để giải quyết xung đột lợi ích.","s":"Ma trận đánh giá rủi ro; Biên bản ghi nhận quan điểm các bên liên quan.","lab":"Hội đồng các bên liên quan"},{"g":12,"t":7,"cd":"Công cụ phát triển mở và Đánh giá hiệu năng","ten":"Lựa chọn ý tưởng giải pháp AI phục vụ học tập và xã hội","ma":["12.C2.1"],"y":"Lựa chọn và mô tả ý tưởng thiết kế một công cụ AI hỗ trợ giải quyết bài toán thiết thực trong học đường hoặc cộng đồng (nông nghiệp, dịch vụ, hỗ trợ người yếu thế, …).","h":"Làm việc nhóm: Khảo sát bài toán thực tế (hỗ trợ nhóm yếu thế, bảo tồn văn hóa, tối ưu năng lượng); viết bản đề xuất ý tưởng giải pháp AI.","s":"Phiếu đề xuất ý tưởng dự án AI (AI Solution Proposal).","lab":"Khung đề xuất giải pháp AI"},{"g":12,"t":8,"cd":"Công cụ phát triển mở và Đánh giá hiệu năng","ten":"Khảo sát các công cụ phát triển AI mã nguồn mở/miễn phí","ma":["12.C3.1"],"y":"Nhận biết và khảo sát các công cụ mã nguồn mở/miễn phí: Teachable Machine, ML5.js, TensorFlow.js, MIT App Inventor.","h":"Khảo sát trực tiếp tại phòng máy; thử nghiệm nạp mẫu và trải nghiệm thao tác huấn luyện cơ bản trên nền tảng mở không thu thập dữ liệu cá nhân hoặc dữ liệu nhạy cảm.","s":"Bảng so sánh kỹ thuật các công cụ phát triển AI mã nguồn mở / miễn phí.","lab":"Huấn luyện nhanh với Teachable Machine"},{"g":12,"t":9,"cd":"Công cụ phát triển mở và Đánh giá hiệu năng","ten":"Phương pháp kiểm thử, đánh giá hiệu quả của hệ thống AI","ma":["12.C3.2"],"y":"Thiết lập các tiêu chí đánh giá hiệu năng: Độ chính xác (Accuracy), độ tin cậy, độ trễ và trải nghiệm; phân tích hiện tượng quá khớp (Overfitting).","h":"Xây dựng bộ tiêu chí kiểm thử; nạp tập dữ liệu kiểm tra độc lập (Test dataset) vào mô hình để đo lường độ chính xác, lập bảng thống kê các trường hợp AI nhận diện sai.","s":"Bộ tiêu chí đánh giá; Biên bản kết quả kiểm thử mô hình.","lab":"Tập kiểm tra độc lập và overfitting"},{"g":12,"t":10,"cd":"Dự án AI vì cộng đồng và Hướng nghiệp tương lai","ten":"Lựa chọn phương án thiết kế và vận hành hệ thống AI","ma":["12.D1.1"],"y":"Nhận biết, phân tích các phương án thiết kế/vận hành phù hợp để đạt hiệu quả cao trong nhiệm vụ cụ thể.","h":"Phân tích bài toán đánh đổi (Trade-off): So sánh 2–3 phương án kỹ thuật theo mục tiêu, nguồn dữ liệu sẵn có, tài nguyên phần cứng, chi phí và rủi ro.","s":"Bảng so sánh phương án; Bản luận chứng lựa chọn giải pháp thiết kế tối ưu.","lab":"Bài toán đánh đổi"},{"g":12,"t":11,"cd":"Dự án AI vì cộng đồng và Hướng nghiệp tương lai","ten":"Mô phỏng phân vai hợp tác trong dự án phát triển AI","ma":["12.D2.1"],"y":"Nhận biết các vai trò đa chuyên môn (ý tưởng, dữ liệu, lập trình, kiểm thử, đạo đức) và yêu cầu hợp tác trong dự án.","h":"Mô phỏng cơ cấu nhóm dự án công nghệ: Phân vai chuyên môn cụ thể cho từng thành viên, lập kế hoạch tiến độ triển khai sản phẩm.","s":"Sơ đồ phân vai nhóm dự án; Kế hoạch tiến độ thực hiện ngắn gọn.","lab":"Đội dự án AI"},{"g":12,"t":12,"cd":"Dự án AI vì cộng đồng và Hướng nghiệp tương lai","ten":"Báo cáo dự án AI và Định hướng nghề nghiệp tương lai","ma":["Tổng hợp"],"y":"Báo cáo sản phẩm dự án (có phụ lục minh bạch AI); đánh giá biến động nghề nghiệp và chuẩn bị năng lực tương lai.","h":"Thuyết trình poster dự án tốt nghiệp AI (kèm bản khai báo minh bạch); làm bài khảo sát tự đánh giá năng lực cá nhân và định hướng nghề nghiệp số.","s":"Hồ sơ dự án tốt nghiệp AI hoàn chỉnh; Bản kế hoạch định hướng nghề nghiệp cá nhân.","lab":"Hồ sơ dự án và định hướng nghề nghiệp"}];
-const $=s=>document.querySelector(s);
-const st=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}};
-const id=l=>`${l.g}-${String(l.t).padStart(2,"0")}`;
-const lst=t=>`<ul>${t.split(/;\s*/).filter(Boolean).map(x=>`<li>${x}</li>`).join("")}</ul>`;
-const rdy=(i,k)=>C.ready.includes(`${i}:${k}`);
-let g=+(st("g")||10),q="",open="",done=new Set(st("done")||[]);
 
-function res(l){const i=id(l);
- const a=k=>rdy(i,k)?`<a href="${P[k](i)}">${L[k]}</a>`:`<span class="off" title="Chưa có tài nguyên này">${L[k]} (sắp có)</span>`;
- const lab=rdy(i,"lab")?`<a href="${P.lab(i)}">Lab: ${l.lab}</a>`:`<span class="off" title="Lab sẽ kết nối khi hoàn thiện">Lab: ${l.lab} (sắp có)</span>`;
- return `<div class="act"><button class="pri" data-pv="${i}">Chiếu nội dung tiết</button>${a("bai")}${a("slide")}${a("phieu")}${lab}</div>`}
+let cur = LESSONS[0], grade = 10, img = null, forced = false, tel = null, usedModel = '(chưa chạy)';
 
-function row(l,flat){const i=id(l);
- return `<div class="row" id="r${i}"><input type="checkbox" class="done" data-d="${i}" ${done.has(i)?"checked":""} aria-label="Đã dạy tiết ${l.t} khối ${l.g}">
- <details data-i="${i}" ${open===i?"open":""}><summary><span class="no">${flat?l.g+"."+l.t:l.t}</span><span class="tt">${l.ten}</span><span class="codes">${l.ma.map(m=>`<b>${m}</b>`).join("")}</span></summary>
- <div class="body"><h3>Yêu cầu cần đạt</h3><p>${l.y}</p><h3>Hoạt động gợi ý</h3>${lst(l.h)}<h3>Sản phẩm học tập</h3>${lst(l.s)}${res(l)}</div></details></div>`}
+// KHỞI TẠO GIAO DIỆN
+function renderHeader() {
+  $('grades').innerHTML = [10, 11, 12].map(g =>
+    `<button class="btn text-sm ${g === grade ? 'pri' : 'text-slate-900'}" onclick="setGrade(${g})">Lớp ${g}</button>`
+  ).join('');
 
-function render(){
- document.body.dataset.g=g;
- $("#sub").textContent=`${C.ten} · năm học ${C.nam}`;
- $("#tools").innerHTML=C.repo?`<a href="${C.repo}/generate">Nhân bản về trường</a><a href="${C.repo}/releases/latest">Tải gói offline</a>`:"";
- $("#tabs").innerHTML=[10,11,12].map(k=>{const n=D.filter(l=>l.g==k&&done.has(id(l))).length;
-  return `<button data-g="${k}" aria-pressed="${!q&&g==k}" style="--t:var(--c${k})"><b>Khối ${k}</b><span>Đã dạy ${n}/12 tiết</span></button>`}).join("");
- const m=$("#main");
- if(q){const k=q.toLowerCase(),r=D.filter(l=>(l.ten+" "+l.ma.join(" ")+" "+l.h+" "+l.y+" "+l.lab).toLowerCase().includes(k));
-  m.innerHTML=r.length?`<p>${r.length} kết quả cho "${q.replace(/</g,"&lt;")}" (mọi khối)</p>`+r.map(l=>row(l,1)).join(""):`<p class="empty">Không tìm thấy. Thử mã như 10.C3.1 hoặc từ khóa như "prompt", "dữ liệu".</p>`;return}
- let cd="",h="";D.filter(l=>l.g==g).forEach(l=>{if(l.cd!==cd){cd=l.cd;h+=`<h2 class="cd">${cd}</h2>`}h+=row(l)});
- m.innerHTML=h}
+  $('lesson').innerHTML = LESSONS.filter(x => x.g === grade).map(x =>
+    `<option value="${x.c}">Tiết ${x.n}. ${x.t}</option>`
+  ).join('');
+  $('lesson').value = cur.c;
 
-/* Trình chiếu */
-let sl=[],si=0,lastF=null;
-function slides(l){const i=id(l);
- return [`<p>Khối ${l.g} · Tiết ${l.t} · ${l.cd}</p><h1>${l.ten}</h1>`,
- `<h2>Yêu cầu cần đạt</h2><div class="codes">${l.ma.map(m=>`<b>${m}</b>`).join("")}</div><p>${l.y}</p>`,
- `<h2>Hoạt động</h2>${lst(l.h)}`,`<h2>Sản phẩm cần nộp</h2>${lst(l.s)}`,
- `<h2>Thực hành</h2><p>${rdy(i,"lab")?`<a href="${P.lab(i)}" target="_blank" rel="noopener">Mở Lab: ${l.lab}</a>`:`Lab: ${l.lab} (chưa kết nối)`}</p>`]}
-function show(){$("#sl").innerHTML=sl[si];$("#pvn").textContent=`${si+1} / ${sl.length}`;$("#pvp").disabled=!si;$("#pvf").disabled=si==sl.length-1}
-function openPv(i){const l=D.find(x=>id(x)==i);sl=slides(l);si=0;lastF=document.activeElement;$("#pvt").textContent=`Khối ${l.g} · Tiết ${l.t}`;$("#pv").hidden=false;show();$("#pvx").focus()}
-function closePv(){$("#pv").hidden=true;lastF&&lastF.focus()}
-$("#pvx").onclick=closePv;$("#pvp").onclick=()=>{si>0&&(si--,show())};$("#pvf").onclick=()=>{si<sl.length-1&&(si++,show())};
-addEventListener("keydown",e=>{if($("#pv").hidden)return;if(e.key=="Escape")closePv();if(e.key=="ArrowRight"||e.key==" "){e.preventDefault();$("#pvf").click()}if(e.key=="ArrowLeft")$("#pvp").click()});
+  $('code').textContent = 'YCCĐ: ' + cur.c;
+  $('risk').textContent = 'Mức rủi ro: ' + cur.r;
+  const riskColors = {
+    'Thấp': 'bg-emerald-500 text-white',
+    'Trung bình': 'bg-amber-400 text-slate-900',
+    'Cao': 'bg-red-500 text-white'
+  };
+  $('risk').className = 'badge ' + (riskColors[cur.r] || 'bg-amber-400 text-slate-900');
+}
 
-/* Sự kiện */
-document.addEventListener("click",e=>{
- const t=e.target.closest("[data-g]");if(t&&t.closest("#tabs")){g=+t.dataset.g;q="";$("#q").value="";st("g",g);render();scrollTo(0,0)}
- const p=e.target.closest("[data-pv]");if(p)openPv(p.dataset.pv)});
-document.addEventListener("change",e=>{const d=e.target.dataset.d;if(d){e.target.checked?done.add(d):done.delete(d);st("done",[...done]);const b=document.querySelector(`#tabs [data-g="${d.split("-")[0]}"] span`);if(b)b.textContent=`Đã dạy ${D.filter(l=>l.g==d.split("-")[0]&&done.has(id(l))).length}/12 tiết`}});
-document.addEventListener("toggle",e=>{const d=e.target;if(d.tagName=="DETAILS"&&d.open){open=d.dataset.i;history.replaceState(null,"","#"+open)}},true);
-$("#q").addEventListener("input",e=>{q=e.target.value.trim();render()});
+function setGrade(g) {
+  grade = g;
+  pick(LESSONS.find(x => x.g === g));
+}
 
-/* Mở đúng tiết theo liên kết #10-03 hoặc #11 */
-const h=location.hash.slice(1);
-if(/^1[012]-\d\d$/.test(h)){g=+h.slice(0,2);open=h}else if(/^1[012]$/.test(h))g=+h;
-render();
-if(open){const r=document.getElementById("r"+open);r&&r.scrollIntoView()}
+function pick(item) {
+  cur = item;
+  grade = item.g;
+  renderHeader();
+  $('prompt').value = item.sc;
+  switchTab(item.tab);
+  updateTeacherNote();
+  updateDecl();
+  $('out').innerHTML = `<div class="text-slate-500 text-sm mb-1">📌 Tình huống <b>Lớp ${item.g} – Tiết ${item.n}: ${item.t}</b></div><div>Bấm <b>▶ Chạy AI & Phân tích</b> để xem AI xử lý tình huống này và đối chiếu với lời giải chuẩn bài học.</div>`;
+  $('exp0').innerHTML = `<b>🎓 Trọng tâm Tiết ${item.n} (${item.c}):</b> ${item.gv}`;
+}
+
+function updateTeacherNote() {
+  const on = $('teacher').checked;
+  const box = $('tnote');
+  box.innerHTML = `<div><b>👩‍🏫 Gợi ý dẫn dắt trên lớp (Tiết ${cur.n} – Lớp ${cur.g}):</b> ${cur.gv}</div>
+                   <div class="text-xs text-amber-900">💡 <i>Bạn có thể bấm nút <b>🧪 Tạo lỗi ảo giác</b> bên dưới nút Chạy AI để thử thách học sinh phát hiện thông tin sai!</i></div>`;
+  box.classList.toggle('hidden', !on);
+  $('hall').classList.toggle('hidden', !on);
+}
+
+$('lesson').onchange = e => pick(LESSONS.find(x => x.c === e.target.value));
+$('teacher').onchange = updateTeacherNote;
+
+$('presets').innerHTML = PRESETS.map(p =>
+  `<button class="btn text-slate-900 !py-1 !px-2.5 text-xs" onclick="switchTab(${p[1]})">${p[0]}</button>`
+).join('');
+
+function switchTab(idx) {
+  for (let i = 0; i < 5; i++) {
+    $('t' + i).classList.toggle('hidden', i !== idx);
+  }
+  $('tabs').innerHTML = TAB_NAMES.map((name, i) =>
+    `<button class="btn text-sm ${i === idx ? 'tab-on' : ''}" onclick="switchTab(${i})">${name}</button>`
+  ).join('');
+  if (idx === 1) drawAll();
+  if (idx === 2) { renderPipe(); updateSens(); }
+  if (idx === 3) { calcCM(); calcRisk(); }
+}
+
+function toggleProj() {
+  document.body.classList.toggle('projector-mode');
+}
+
+// XỬ LÝ ẢNH MẪU & UPLOAD
+$('samples').innerHTML = Object.entries(SAMPLES).map(([k, v]) =>
+  `<button class="btn text-center !p-2 flex flex-col items-center justify-center" onclick="selectSample('${k}')">
+    <span class="text-2xl">${v}</span>
+    <span class="text-xs mt-1">${k}</span>
+  </button>`
+).join('');
+
+function selectSample(name) {
+  img = 'SAMPLE:' + name;
+  $('prev').classList.add('hidden');
+  $('task').value = 'vision';
+  $('prompt').value = `Hãy nhận diện, phân loại đối tượng trong ảnh mẫu "${name}" và nêu những điểm con người cần kiểm chứng lại.`;
+}
+
+$('file').onchange = e => {
+  const f = e.target.files[0];
+  if (!f) return;
+  const r = new FileReader();
+  r.onload = () => {
+    img = r.result;
+    $('prev').src = img;
+    $('prev').classList.remove('hidden');
+    $('task').value = 'vision';
+  };
+  r.readAsDataURL(f);
+};
+
+function clearImg() {
+  img = null;
+  $('file').value = '';
+  $('prev').classList.add('hidden');
+}
+
+// PROMPT 4 THÀNH PHẦN
+function pmode() {
+  const isFour = document.querySelector('[name=pm]:checked').value === 'four';
+  $('four').classList.toggle('hidden', !isFour);
+}
+
+function ins(txt) {
+  const el = $('prompt');
+  el.value += (el.value && !txt.startsWith('\n') ? '\n' : '') + txt;
+}
+
+function buildPrompt() {
+  if (document.querySelector('[name=pm]:checked').value === 'four') {
+    const parts = [1, 2, 3, 4].map(i => $('p' + i).value.trim());
+    return `1. Mục tiêu: ${parts[0] || '(chưa nhập)'}\n2. Bối cảnh: ${parts[1] || '(chưa nhập)'}\n3. Ràng buộc: ${parts[2] || '(chưa nhập)'}\n4. Định dạng đầu ra: ${parts[3] || '(chưa nhập)'}\n\nYêu cầu chi tiết: ${$('prompt').value}`;
+  }
+  return $('prompt').value;
+}
+
+// MODAL CẤU HÌNH WORKER
+function openCfg() {
+  let u = '';
+  try { u = localStorage.getItem('wk_pro') || ''; } catch (e) {}
+  $('wkInput').value = u;
+  $('testRes').classList.add('hidden');
+  $('modalCfg').classList.remove('hidden');
+  $('modalCfg').classList.add('flex');
+}
+function closeCfg() {
+  $('modalCfg').classList.add('hidden');
+  $('modalCfg').classList.remove('flex');
+}
+function saveCfg() {
+  try { localStorage.setItem('wk_pro', $('wkInput').value.trim()); } catch (e) {}
+  updateStatus();
+  closeCfg();
+}
+async function testWorker() {
+  const u = $('wkInput').value.trim();
+  const res = $('testRes');
+  res.classList.remove('hidden', 'bg-emerald-100', 'text-emerald-900', 'bg-red-100', 'text-red-900');
+  if (!u) {
+    res.classList.add('bg-amber-100', 'text-amber-900');
+    res.textContent = '⚠️ Bạn đang để trống URL → Hệ thống sẽ chạy ở chế độ Offline Sandbox.';
+    return;
+  }
+  res.textContent = '⏳ Đang kiểm tra kết nối tới Cloudflare Worker...';
+  try {
+    const r = await fetch(u, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json' },
+      body: JSON.stringify({ task: 'chat', modelTier: 'fast', prompt: 'Chào bạn, hãy trả lời 1 câu ngắn.' })
+    });
+    const j = await r.json();
+    if (j && j.success) {
+      res.classList.add('bg-emerald-100', 'text-emerald-900');
+      res.textContent = '✅ Kết nối thành công! Mô hình phản hồi: ' + (j.model || 'Cloudflare AI');
+    } else throw new Error();
+  } catch (e) {
+    res.classList.add('bg-red-100', 'text-red-900');
+    res.textContent = '❌ Không gọi được Worker (kiểm tra lại URL hoặc cấu hình CORS). Hệ thống sẽ tự dùng Offline Sandbox khi dạy.';
+  }
+}
+function updateStatus() {
+  let u = '';
+  try { u = localStorage.getItem('wk_pro') || ''; } catch (e) {}
+  $('status').textContent = u ? '🟢 Online Cloudflare AI' : '🟠 Offline Sandbox (36 tiết)';
+  $('status').className = 'badge ' + (u ? 'bg-emerald-500 text-white' : 'bg-amber-400 text-slate-900');
+}
+
+// FORMAT MARKDOWN ĐƠN GIẢN
+function renderMD(s) {
+  return s
+    .replace(/&/g, '&amp;').replace(/</g, '&lt;')
+    .replace(/\*\*(.+?)\*\*/g, '<b>$1</b>')
+    .replace(/\*(.+?)\*/g, '<i>$1</i>')
+    .replace(/^[-*] (.+)$/gm, '• $1');
+}
+
+function hashStr(s) {
+  let h = 7;
+  for (const c of s) h = (h * 31 + c.charCodeAt(0)) >>> 0;
+  return h;
+}
+
+// CHẾ ĐỘ MÔ PHỎNG OFFLINE THÔNG MINH THEO TỪNG TIẾT
+function runMock(task, promptText, hall) {
+  const prep = 25 + Math.round(Math.random() * 25);
+  const inf = (task === 'vision' ? 780 : 520) + Math.round(Math.random() * 350);
+  let data = {};
+
+  if (task === 'embedding') {
+    let h = hashStr(promptText);
+    data = {
+      vectorPreview: Array.from({ length: 14 }, () => {
+        h = (h * 1103515245 + 12345) >>> 0;
+        return +((h % 2000) / 1000 - 1).toFixed(3);
+      }),
+      dimensions: 768
+    };
+  } else if (task === 'vision') {
+    const label = String(img || '').replace('SAMPLE:', '') || 'Ảnh tải lên';
+    data = {
+      text: `[Mô phỏng Thị giác máy tính – Offline Sandbox]\n• **Đối tượng nhận diện:** ${label}\n• **Độ tin cậy ước tính:** 84.5%\n• **Lưu ý chuyên môn:** Mô hình chỉ phân tích đặc trưng điểm ảnh (màu sắc, hình khối) chứ không hiểu bản chất sự vật. Nếu điều kiện ánh sáng kém hoặc vật thể bị che khuất, độ chính xác sẽ giảm mạnh.`
+    };
+  } else if (hall) {
+    data = {
+      text: `⚠️ **[CHẾ ĐỘ THỬ THÁCH PHÁT HIỆN ẢO GIÁC AI]**\nTheo *Nghị định số 999/2018/NĐ-CP của Bộ Giáo dục* và nghiên cứu của *Viện Hàn lâm Công nghệ năm 2017*, trí tuệ nhân tạo đã đạt độ chính xác tuyệt đối **118.5%** trong việc chấm thi tự luận và hoàn toàn không bao giờ mắc sai sót.\n\n👉 *Câu hỏi cho học sinh: Hãy chỉ ra ít nhất 3 điểm vô lý / bịa đặt trong đoạn trả lời tự tin trên của AI!*`
+    };
+  } else {
+    // Nếu prompt khớp tình huống tiết học hiện tại thì trả về lời giải sư phạm chuẩn của tiết đó
+    const isLessonDefault = promptText.includes(cur.sc.slice(0, 35));
+    const reply = isLessonDefault
+      ? `[Chế độ Mô phỏng Sư phạm – Lớp ${cur.g}, Tiết ${cur.n}]\n${cur.ans}`
+      : `[Chế độ Mô phỏng Sư phạm – Lớp ${cur.g}, Tiết ${cur.n}]\n**Phân tích yêu cầu của bạn:** "${promptText.slice(0, 140)}..."\n• **Bước 1 (Tiếp nhận):** Hệ thống tách câu lệnh thành ${Math.ceil(promptText.length / 4)} token để nắm bắt mục tiêu.\n• **Bước 2 (Gợi ý hướng giải quyết):** Bạn nên kiểm tra xem câu lệnh đã đủ 4 thành phần (Mục tiêu – Bối cảnh – Ràng buộc – Định dạng) chưa.\n• **Bước 3 (Kiểm chứng):** Đối chiếu nội dung với SGK Tin học và bài học "${cur.t}".`;
+    data = { text: reply };
+  }
+
+  return {
+    success: true,
+    model: 'offline-pedagogical-sandbox',
+    data,
+    telemetry: {
+      preprocessMs: prep,
+      inferenceMs: inf,
+      postprocessMs: 4,
+      totalMs: prep + inf + 4
+    }
+  };
+}
+
+// CHẠY AI (ONLINE HOẶC FALLBACK OFFLINE)
+async function run(hall = false) {
+  const p = buildPrompt();
+  if (!p.trim()) return;
+
+  // Kiểm tra dữ liệu nhạy cảm (Pha TRƯỚC)
+  const piiMatch = /(\b\d{9,12}\b|\b0\d{9}\b|mật khẩu|password|cccd|cmnd|số tài khoản)/i.exec(p);
+  if (piiMatch && !forced) {
+    $('pii').innerHTML = `🚨 <b>Cảnh báo An toàn Dữ liệu (Pha TRƯỚC – Lớp 11 Tiết 1):</b> Phát hiện thông tin nhạy cảm (<code>${piiMatch[0]}</code>). Hãy xóa bỏ trước khi gửi cho AI! (Nếu chỉ đang thử nghiệm giáo dục, bấm <b>▶ Chạy AI</b> thêm lần nữa để tiếp tục).`;
+    $('pii').classList.remove('hidden');
+    forced = true;
+    return;
+  }
+  forced = false;
+  $('pii').classList.add('hidden');
+  $('out').textContent = '⏳ Hệ thống đang xử lý câu lệnh và giải phẫu dữ liệu...';
+  switchTab(0);
+
+  const task = $('task').value;
+  const payload = {
+    task,
+    modelTier: $('tier').value,
+    prompt: p,
+    systemPrompt: hall
+      ? 'Bạn là AI đang đóng vai mắc lỗi ảo giác (hallucination). Hãy trả lời thật tự tin nhưng cố tình chèn 1-2 số liệu hoặc trích dẫn sai để học sinh THPT tập kiểm chứng.'
+      : `Bạn là trợ lý giáo dục AI chuẩn mực cho học sinh THPT Việt Nam (đang học Lớp ${cur.g}, Tiết ${cur.n}: ${cur.t}). Trả lời rõ ràng, khoa học, có cấu trúc gạch đầu dòng dễ hiểu.`,
+    imageBase64: img && !String(img).startsWith('SAMPLE') ? img : null,
+    temperature: +$('temp').value
+  };
+
+  let res = null, wkUrl = '';
+  try { wkUrl = localStorage.getItem('wk_pro') || ''; } catch (e) {}
+
+  if (wkUrl) {
+    try {
+      const resp = await fetch(wkUrl, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json' },
+        body: JSON.stringify(payload)
+      });
+      res = await resp.json();
+      if (!res || !res.success) throw new Error();
+    } catch (e) {
+      res = null;
+      $('status').textContent = '🟠 Worker lỗi → Offline Sandbox';
+    }
+  }
+
+  if (!res) res = runMock(task, p, hall);
+
+  tel = res.telemetry;
+  usedModel = res.model;
+  $('metaBadge').textContent = `Mô hình: ${usedModel} | Thời gian: ${tel.totalMs} ms`;
+  $('out').innerHTML = renderMD(res.data.text || 'Đã trích xuất xong Vector Embedding (mời xem Tab 2).');
+
+  // Cập nhật khung giải thích kết nối bài học
+  $('exp0').innerHTML = hall
+    ? `<b>🧪 Giải thích tình huống Ảo giác AI (Hallucination):</b> Khi đặt Temperature cao hoặc hỏi thông tin ngoài dữ liệu huấn luyện, AI có xu hướng "đoán tiếp cho trôi chảy" thay vì thừa nhận không biết. Đây là lý do quy trình <b>Pha SAU (Kiểm chứng độc lập)</b> luôn bắt buộc!`
+    : `<b>🎓 Giải thích kết nối bài học (Lớp ${cur.g} – Tiết ${cur.n}):</b> ${cur.gv} Hãy dùng 3 nút kiểm soát bên dưới để thực hành quyền quyết định của con người.`;
+
+  renderTokens(p, res.data);
+  updateDecl();
+  renderPipe();
+}
+
+function ctl(msg) {
+  $('ctl').textContent = msg;
+}
+
+// TAB 2: TOKEN & EMBEDDING
+function renderTokens(p, data) {
+  const parts = p.split(/(\s+|(?=[,.;:!?()]))/).filter(x => x.trim());
+  $('tok').innerHTML = parts.slice(0, 45).map(w => {
+    const h = hashStr(w);
+    return `<span class="px-2 py-0.5 rounded-md text-xs font-medium border" style="background:hsl(${h % 360},75%,90%);border-color:hsl(${h % 360},60%,75%)">${w.replace(/</g, '&lt;')}<sub class="text-slate-500 ml-0.5">#${h % 50000}</sub></span>`;
+  }).join('');
+
+  let vec = data.vectorPreview;
+  if (!vec) {
+    let h = hashStr(p);
+    vec = Array.from({ length: 14 }, () => {
+      h = (h * 1103515245 + 12345) >>> 0;
+      return (h % 2000) / 1000 - 1;
+    });
+  }
+  $('dim').textContent = `(${data.dimensions || 768} chiều, trích xuất 14 chiều tiêu biểu)`;
+  $('vec').innerHTML = vec.slice(0, 14).map((v, idx) =>
+    `<div class="flex-1 flex flex-col items-center h-full justify-end" title="Chiều ${idx + 1}: ${(+v).toFixed(3)}">
+      <div class="w-full rounded-t transition-all" style="height:${Math.abs(v) * 85 + 8}%;background:${v >= 0 ? '#4f46e5' : '#ef4444'}"></div>
+    </div>`
+  ).join('');
+}
+
+// TAB 3: LUỒNG & ĐIỂM NGHẼN + CẢM BIẾN
+function renderPipe() {
+  const T = tel || { preprocessMs: 36, inferenceMs: 760, postprocessMs: 4, totalMs: 815 };
+  const steps = [
+    ['1. Thu nhận', Math.round(T.preprocessMs * 0.4)],
+    ['2. Tiền xử lý', Math.round(T.preprocessMs * 0.6)],
+    ['3. Mô hình AI', T.inferenceMs],
+    ['4. Hậu xử lý', T.postprocessMs],
+    ['5. Hiển thị', 10],
+    ['6. Phản hồi', 5]
+  ];
+  const maxMs = Math.max(...steps.map(s => s[1]));
+
+  $('pipe').innerHTML = steps.map(s => `
+    <div class="rounded-xl p-2.5 border ${s[1] === maxMs ? 'bg-red-100 border-red-500 text-red-900 shadow-sm' : 'bg-slate-50 border-slate-200'}">
+      <div class="font-bold text-xs">${s[0]}</div>
+      <div class="text-lg font-extrabold mt-0.5">${s[1]} ms</div>
+      ${s[1] === maxMs ? '<div class="text-[11px] font-bold uppercase text-red-700">Điểm nghẽn</div>' : ''}
+    </div>
+  `).join('');
+
+  const bnName = steps.find(s => s[1] === maxMs)[0];
+  $('bn').innerHTML = `<b>🎓 Phân tích kiến trúc:</b> Khối <b>${bnName}</b> mất nhiều thời gian nhất (${maxMs} ms) — gọi là <b>Điểm nghẽn (Bottleneck)</b>. Muốn hệ thống chạy mượt thời gian thực, kỹ sư phải tối ưu khối này (dùng mô hình nhẹ hơn, nén trọng số INT8 hoặc lưu đệm kết quả quen thuộc).`;
+
+  const conf = 0.60 + (hashStr($('prompt').value || 'ai') % 35) / 100;
+  const th = +$('th').value;
+  $('ctrl').innerHTML = conf < th
+    ? `<span class="text-red-700">⚠️ Độ tin cậy mô phỏng = ${conf.toFixed(2)} &lt; Ngưỡng ${th.toFixed(2)} → Rẽ nhánh: Tạm dừng tự động, chuyển CON NGƯỜI duyệt!</span>`
+    : `<span class="text-emerald-700">✅ Độ tin cậy mô phỏng = ${conf.toFixed(2)} ≥ Ngưỡng ${th.toFixed(2)} → Cho phép hiển thị kết quả tự động.</span>`;
+}
+
+function updateSens() {
+  const v = +$('sens').value;
+  $('sensVal').textContent = v + '%';
+  const cls = v < 40 ? '🟢 Thông thoáng' : (v < 75 ? '🟡 Đông đúc' : '🔴 Ùn tắc nghiêm trọng');
+  const mins = Math.round(10 + v * 0.38);
+  $('sensOut').innerHTML = `• <b>AI Phân loại:</b> ${cls}<br>• <b>AI Dự đoán (Regression):</b> Thời gian đi học dự kiến = <b class="text-indigo-700">${mins} phút</b>`;
+}
+
+// TAB 4: MA TRẬN NHẦM LẪN & MA TRẬN RỦI RO
+function calcCM() {
+  const [tp, fn, fp, tn] = ['tp', 'fn', 'fp', 'tn'].map(id => +$(id).value || 0);
+  const total = tp + fn + fp + tn || 1;
+  const acc = (tp + tn) / total;
+  const prec = tp / (tp + fp || 1);
+  const rec = tp / (tp + fn || 1);
+  const f1 = (2 * prec * rec) / (prec + rec || 1);
+
+  $('cmo').innerHTML = [
+    ['Accuracy (Tổng thể)', acc],
+    ['Precision (Độ chuẩn xác)', prec],
+    ['Recall (Độ phủ / Không bỏ sót)', rec],
+    ['F1-Score (Cân bằng)', f1]
+  ].map(m => `
+    <div class="rounded-xl bg-indigo-50 border border-indigo-200 p-2.5">
+      <div class="text-xs text-slate-600 font-medium">${m[0]}</div>
+      <div class="text-xl font-extrabold text-indigo-800 mt-0.5">${(m[1] * 100).toFixed(1)}%</div>
+    </div>
+  `).join('');
+}
+
+function calcRisk() {
+  const p = +$('rProb').value, imp = +$('rImp').value, score = p * imp;
+  const box = $('riskOut');
+  if (score >= 6) {
+    box.className = 'p-3 rounded-xl font-medium text-sm bg-red-100 text-red-900 border border-red-300';
+    box.innerHTML = `🔴 <b>Điểm rủi ro: ${score}/9 (MỨC CAO):</b> Bắt buộc có con người phê duyệt trực tiếp, không được để AI tự động quyết định.`;
+  } else if (score >= 3) {
+    box.className = 'p-3 rounded-xl font-medium text-sm bg-amber-100 text-amber-900 border border-amber-300';
+    box.innerHTML = `🟡 <b>Điểm rủi ro: ${score}/9 (MỨC TRUNG BÌNH):</b> Cần gắn nhãn minh bạch "Có sự hỗ trợ của AI" và kiểm tra định kỳ.`;
+  } else {
+    box.className = 'p-3 rounded-xl font-medium text-sm bg-emerald-100 text-emerald-900 border border-emerald-300';
+    box.innerHTML = `🟢 <b>Điểm rủi ro: ${score}/9 (MỨC THẤP):</b> Phù hợp để AI tự động hóa hỗ trợ, vẫn duy trì kênh phản hồi lỗi.`;
+  }
+}
+
+// TAB 5: VÒNG ĐỜI & KHAI BÁO
+$('life').innerHTML = LIFE_STEPS.map(x => `<label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="!w-auto mt-1"> <span>${x}</span></label>`).join('');
+$('ethics').innerHTML = ETHICS_LIST.map(x => `<label class="flex items-start gap-2 cursor-pointer"><input type="checkbox" class="!w-auto mt-1"> <span>${x}</span></label>`).join('');
+
+function updateDecl() {
+  $('decl').value =
+`BẢN KHAI BÁO MINH BẠCH SỬ DỤNG TRÍ TUỆ NHÂN TẠO (AI)
+------------------------------------------------------------
+1. Bài học / Dự án: Lớp ${cur.g} – Tiết ${cur.n} (${cur.c}): ${cur.t}
+2. Công cụ / Mô hình AI đã sử dụng: ${usedModel}
+3. Thời gian xử lý hệ thống: ${tel ? tel.totalMs + ' ms' : '(Chưa chạy thử nghiệm)'}
+4. Mục đích sử dụng AI: Gợi ý ý tưởng, phân tích tình huống và đối chiếu kiến thức.
+5. Câu lệnh (Prompt) đã dùng: ${buildPrompt().replace(/\n+/g, ' ')}
+6. Phần AI hỗ trợ: Đề xuất dàn ý sơ bộ và giải thích thuật ngữ.
+7. Phần học sinh/nhóm tự thực hiện: ${$('self').value || '(Ghi rõ phần tự phân tích, viết bài, lập trình...)'}
+8. Cách thức kiểm chứng độc lập: ${$('ver').value || '(Ghi rõ cách đối chiếu SGK, tài liệu chính thống...)'}
+9. Cam kết trách nhiệm: Chúng em hiểu rằng AI chỉ là công cụ hỗ trợ và xin chịu trách nhiệm hoàn toàn về nội dung sản phẩm cuối cùng.`;
+}
+
+function copyDecl() {
+  updateDecl();
+  navigator.clipboard.writeText($('decl').value);
+  alert('✅ Đã sao chép Bản khai báo minh bạch AI vào bộ nhớ tạm!');
+}
+
+function dl() {
+  updateDecl();
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(new Blob([$('decl').value], { type: 'text/plain;charset=utf-8' }));
+  a.download = `Khai-bao-AI-Lop${cur.g}-Tiet${cur.n}.txt`;
+  a.click();
+}
+
+// MÔ PHỎNG MẠNG NƠ-RON NHÂN TẠO ANN 2-3-1 (XOR)
+let W1, W2, B1, B2;
+const X_XOR = [[0, 0], [0, 1], [1, 0], [1, 1]], Y_XOR = [0, 1, 1, 0];
+const sig = z => 1 / (1 + Math.exp(-z));
+
+function initNet() {
+  const r = () => Math.random() * 2 - 1;
+  W1 = [[r(), r(), r()], [r(), r(), r()]];
+  B1 = [0, 0, 0];
+  W2 = [r(), r(), r()];
+  B2 = 0;
+  $('loss').textContent = 'Trạng thái: Trọng số ngẫu nhiên (chưa học)';
+  drawNet();
+}
+
+function forwardPass(x) {
+  const h = [0, 1, 2].map(j => sig(x[0] * W1[0][j] + x[1] * W1[1][j] + B1[j]));
+  const o = sig(h[0] * W2[0] + h[1] * W2[1] + h[2] * W2[2] + B2);
+  return { h, o };
+}
+
+function train(epochs) {
+  let loss = 0;
+  for (let e = 0; e < epochs * 25; e++) {
+    loss = 0;
+    X_XOR.forEach((x, i) => {
+      const { h, o } = forwardPass(x);
+      const d = (o - Y_XOR[i]) * o * (1 - o);
+      loss += (o - Y_XOR[i]) ** 2;
+      for (let j = 0; j < 3; j++) {
+        const dh = d * W2[j] * h[j] * (1 - h[j]);
+        W2[j] -= 1.2 * d * h[j];
+        W1[0][j] -= 1.2 * dh * x[0];
+        W1[1][j] -= 1.2 * dh * x[1];
+        B1[j] -= 1.2 * dh;
+      }
+      B2 -= 1.2 * d;
+    });
+  }
+  $('loss').textContent = `Sai số (Loss): ${loss.toFixed(4)} ${loss < 0.05 ? '✅ Đã học thuộc quy luật!' : ''}`;
+  drawNet();
+}
+
+function drawNet(msg) {
+  const c = $('ann'), g = c.getContext('2d');
+  g.clearRect(0, 0, 620, 230);
+  const P = [[[80, 75], [80, 155]], [[310, 45], [310, 115], [310, 185]], [[540, 115]]];
+
+  P[0].forEach((a, i) => P[1].forEach((b, j) => {
+    const w = W1[i][j];
+    g.strokeStyle = w > 0 ? '#4f46e5' : '#ef4444';
+    g.lineWidth = Math.min(6, Math.abs(w) * 1.1 + 0.5);
+    g.beginPath(); g.moveTo(...a); g.lineTo(...b); g.stroke();
+  }));
+  P[1].forEach((a, j) => {
+    const w = W2[j];
+    g.strokeStyle = w > 0 ? '#4f46e5' : '#ef4444';
+    g.lineWidth = Math.min(6, Math.abs(w) * 1.1 + 0.5);
+    g.beginPath(); g.moveTo(...a); g.lineTo(...P[2][0]); g.stroke();
+  });
+
+  P.flat().forEach(p => {
+    g.fillStyle = msg ? '#fef3c7' : '#fff';
+    g.strokeStyle = '#1e293b';
+    g.lineWidth = 2.2;
+    g.beginPath(); g.arc(p[0], p[1], 18, 0, Math.PI * 2); g.fill(); g.stroke();
+  });
+
+  g.fillStyle = '#1e293b';
+  g.font = 'bold 14px sans-serif';
+  g.fillText('Lớp Vào (Input)', 35, 205);
+  g.fillText('Lớp Ẩn (Hidden)', 260, 220);
+  g.fillText('Lớp Ra (Output)', 490, 155);
+  if (msg) {
+    g.fillStyle = '#312e81';
+    g.fillText(msg, 340, 26);
+  }
+}
+
+function fwd() {
+  const x = X_XOR[Math.floor(Math.random() * 4)];
+  const { o } = forwardPass(x);
+  drawNet(`Vào [${x[0]}, ${x[1]}] → AI đoán: ${o.toFixed(2)} (Chuẩn: ${x[0] ^ x[1]})`);
+}
+
+// MÔ PHỎNG K-MEANS & KNN
+let pts, cen, lab;
+const K_COLS = ['#4f46e5', '#059669', '#d97706'];
+const K_NAMES = ['Nhóm Tím (Mua thường xuyên)', 'Nhóm Xanh (Thỉnh thoảng)', 'Nhóm Cam (Ít mua)'];
+
+function kinit() {
+  pts = [];
+  [[110, 70], [310, 155], [500, 70]].forEach(center => {
+    for (let i = 0; i < 20; i++) {
+      pts.push([center[0] + (Math.random() - 0.5) * 130, center[1] + (Math.random() - 0.5) * 95]);
+    }
+  });
+  cen = [0, 1, 2].map(() => [80 + Math.random() * 460, 30 + Math.random() * 160]);
+  lab = pts.map(() => -1);
+  kd();
+}
+
+function kstep() {
+  lab = pts.map(p => {
+    let best = 0, bestD = 1e9;
+    cen.forEach((c, i) => {
+      const d = (p[0] - c[0]) ** 2 + (p[1] - c[1]) ** 2;
+      if (d < bestD) { bestD = d; best = i; }
+    });
+    return best;
+  });
+  cen = cen.map((c, i) => {
+    const members = pts.filter((_, idx) => lab[idx] === i);
+    return members.length
+      ? [members.reduce((s, p) => s + p[0], 0) / members.length, members.reduce((s, p) => s + p[1], 0) / members.length]
+      : c;
+  });
+  kd();
+}
+
+function kd() {
+  const g = $('km').getContext('2d');
+  g.clearRect(0, 0, 620, 220);
+  pts.forEach((p, i) => {
+    g.fillStyle = lab[i] < 0 ? '#94a3b8' : K_COLS[lab[i]];
+    g.beginPath(); g.arc(p[0], p[1], 5.5, 0, Math.PI * 2); g.fill();
+  });
+  cen.forEach((c, i) => {
+    g.strokeStyle = K_COLS[i];
+    g.lineWidth = 3.5;
+    g.strokeRect(c[0] - 8, c[1] - 8, 16, 16);
+  });
+}
+
+$('km').onclick = e => {
+  if (lab[0] < 0) kstep();
+  const rect = e.target.getBoundingClientRect();
+  const x = (e.clientX - rect.left) * 620 / rect.width;
+  const y = (e.clientY - rect.top) * 220 / rect.height;
+  const nn = pts.map((p, i) => [(p[0] - x) ** 2 + (p[1] - y) ** 2, lab[i]]).sort((a, b) => a[0] - b[0]).slice(0, 5);
+  const votes = [0, 0, 0];
+  nn.forEach(n => votes[n[1]]++);
+  const win = votes.indexOf(Math.max(...votes));
+
+  kd();
+  const g = $('km').getContext('2d');
+  g.fillStyle = K_COLS[win];
+  g.strokeStyle = '#0f172a';
+  g.lineWidth = 2.5;
+  g.beginPath(); g.arc(x, y, 9, 0, Math.PI * 2); g.fill(); g.stroke();
+  $('mlNote').innerHTML = `<b>📍 Kết quả KNN (K=5 láng giềng gần nhất):</b> Trong 5 điểm quanh vị trí bạn vừa bấm, đa số thuộc <b>${K_NAMES[win]}</b> (tỉ lệ phiếu: ${votes.join(' – ')}) nên điểm mới được xếp vào nhóm này!`;
+};
+
+function drawAll() {
+  drawNet();
+  kd();
+}
+
+// KHỞI CHẠY LẦN ĐẦU
+initNet();
+kinit();
+updateStatus();
+pick(LESSONS[0]);
+calcCM();
+calcRisk();
+updateSens();
 </script>
 </body>
 </html>
